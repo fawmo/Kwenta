@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+
+  /* Brand & surface palette (Light) */
+  --pine: #074C3A;
+  --leaf: #075541;
+  --deep: #075541;
+  --ink: #162F29;
+  --paper: #FFFEFA;
+  --panel: #F3F6F0;
+  --surface: #F8F9F4;
+  --secondary: #536760;
+  --mint: #E7F5EC;
+  --line: #DFE7E0;
+  --pen: #B2C3BA;
+  --mango: #FFCF56;
+  --on-gold: #163A2B;
+  --on-hero: #FFFDF6;
+  --sub-hero: #D4F2E1;
+  --bad: #A43D2C;
+  --bad-bg: #FDECE8;
+  --warn: #FFF1DD;
+  --warn-ink: #6B4211;
+  --pack-banana: #FFF2CE;
+  --pack-crisps: #FFE7D9;
+  --pack-sweets: #F2EBFC;
+  --pack-pack: #E4F2DC;
+
+  /* Artwork & elevation helpers */
+  --tally-bg: #075541;
+  --tallies: #FFFEFA;
+  --slash: #FFCF56;
+  --backdrop: rgba(8, 45, 36, 0.62);
+  --shadow-shell: 0 3px 9px rgba(5, 45, 33, 0.06), 0 15px 36px -16px rgba(5, 45, 33, 0.16);
+  --shadow-sheet: 0 -12px 35px rgba(5, 47, 36, 0.14);
+  --shadow-card: 0 1px 2px rgba(5, 45, 33, 0.05);
+
+  /* Typography */
+  --font-sans: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --text-base: 16px;
+
+  /* Layout & radii */
+  --pad: 16px;
+  --prod-gap: 10px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 21px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
+
+  font-size: var(--text-base);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --pine: #064233;
+    --leaf: #9AE7C0;
+    --deep: #104D3D;
+    --ink: #F0F8F2;
+    --paper: #122720;
+    --panel: #1B342B;
+    --surface: #19352A;
+    --secondary: #ACC8BC;
+    --mint: #204638;
+    --line: #324D41;
+    --pen: #6B9480;
+    --mango: #FFD262;
+    --on-gold: #133C2C;
+    --on-hero: #FFFEF8;
+    --sub-hero: #D4F9E9;
+    --bad: #FFAB94;
+    --bad-bg: #3D211D;
+    --warn: #4C3926;
+    --warn-ink: #FFE1B8;
+    --pack-banana: #4A3C1F;
+    --pack-crisps: #513329;
+    --pack-sweets: #39304F;
+    --pack-pack: #29452D;
+
+    --tally-bg: #206B52;
+    --tallies: #FFFEFA;
+    --slash: #FFD262;
+    --backdrop: rgba(1, 17, 13, 0.74);
+    --shadow-shell: 0 3px 9px rgba(0, 0, 0, 0.18), 0 15px 36px -16px rgba(0, 0, 0, 0.42);
+    --shadow-sheet: 0 -12px 35px rgba(0, 0, 0, 0.45);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.22);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --pine: #064233;
+  --leaf: #9AE7C0;
+  --deep: #104D3D;
+  --ink: #F0F8F2;
+  --paper: #122720;
+  --panel: #1B342B;
+  --surface: #19352A;
+  --secondary: #ACC8BC;
+  --mint: #204638;
+  --line: #324D41;
+  --pen: #6B9480;
+  --mango: #FFD262;
+  --on-gold: #133C2C;
+  --on-hero: #FFFEF8;
+  --sub-hero: #D4F9E9;
+  --bad: #FFAB94;
+  --bad-bg: #3D211D;
+  --warn: #4C3926;
+  --warn-ink: #FFE1B8;
+  --pack-banana: #4A3C1F;
+  --pack-crisps: #513329;
+  --pack-sweets: #39304F;
+  --pack-pack: #29452D;
+
+  --tally-bg: #206B52;
+  --tallies: #FFFEFA;
+  --slash: #FFD262;
+  --backdrop: rgba(1, 17, 13, 0.74);
+  --shadow-shell: 0 3px 9px rgba(0, 0, 0, 0.18), 0 15px 36px -16px rgba(0, 0, 0, 0.42);
+  --shadow-sheet: 0 -12px 35px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-text='large'] {
+  --text-base: 18.5px;
+  font-size: 18.5px;
+}
