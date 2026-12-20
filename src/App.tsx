@@ -9,9 +9,9 @@ import {
   type ShopStateBundle
 } from './db/repository';
 import { computeDaySnapshot } from './domain/calculations';
-import { getManilaDateKey } from './domain/calendar';
+import { formatDateWithWeekday, getManilaDateKey } from './domain/calendar';
 import type { Language, PackArtId } from './domain/types';
-import { KwentaLockup } from './design/artwork';
+import { KwentaLockup, TallyMark } from './design/artwork';
 import { AppShell, BottomSheet, Button, TabBar, type TabId } from './design/components';
 import { Icon } from './design/icons';
 import { t } from './i18n/copy';
@@ -133,7 +133,13 @@ export function App() {
   const handleCompleteSetup = useCallback(
     async (params: {
       shopName: string;
-      product: { name: string; artId: PackArtId; priceCentavos: number; openingPacks: number };
+      product: {
+        name: string;
+        artId: PackArtId;
+        imageDataUrl?: string;
+        priceCentavos: number;
+        openingPacks: number;
+      };
       initialPuhunanCentavos: number;
     }) => {
       await initializeShop({
@@ -363,21 +369,38 @@ export function App() {
   }
 
   // Main 3-tab shell (AppShell renders the outer <header className="kw-header">)
+  const statusText = isOnline
+    ? offlineReady
+      ? t(lang, 'Handa offline', 'Offline ready')
+      : 'Online'
+    : 'Offline';
+  const headerDate = formatDateWithWeekday(activeBusinessDate, lang);
+
   const header = (
     <>
-      <div className="kw-header-brand">
-        <KwentaLockup />
+      <div className="kw-header-shop">
+        <TallyMark className="kw-header-mark" />
+        <div className="kw-header-shop-meta">
+          <span className="kw-header-shop-name">{prefs.shopName}</span>
+          <button
+            type="button"
+            className="kw-header-status-btn"
+            onClick={() => setOfflineSheetOpen(true)}
+            aria-label={t(lang, 'Paano gumagana kapag offline?', 'How does offline mode work?')}
+          >
+            <span
+              className={
+                isOnline ? 'kw-status-dot' : 'kw-status-dot kw-status-dot--offline'
+              }
+              aria-hidden="true"
+            />
+            <span className="kw-header-status-text">
+              {statusText} · {headerDate}
+            </span>
+          </button>
+        </div>
       </div>
       <div className="kw-header-actions">
-        <button
-          type="button"
-          className="kw-status-pill"
-          onClick={() => setOfflineSheetOpen(true)}
-          aria-label={t(lang, 'Paano gumagana kapag offline?', 'How does offline mode work?')}
-        >
-          <Icon name={isOnline ? 'wifi' : 'offline'} />
-          <span>{isOnline ? (offlineReady ? t(lang, 'Offline ready', 'Offline ready') : 'Online') : 'Offline'}</span>
-        </button>
         <button
           type="button"
           className="kw-icon-btn"

@@ -348,6 +348,7 @@ export function computeReportPeriod(params: {
         productId: s.productId,
         productName: prod?.name ?? s.productNameSnapshot,
         artId: prod?.artId ?? 'pack',
+        imageDataUrl: prod?.imageDataUrl,
         packsSold: s.qty,
         salesCentavos: s.qty * s.unitPriceCentavos
       });

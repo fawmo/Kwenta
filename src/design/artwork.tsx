@@ -361,12 +361,27 @@ export function StorefrontArt({ className }: ArtProps) {
   );
 }
 
+const SAFE_PACK_DATA_URL_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+
 export interface PackArtProps {
   artId: PackArtId;
+  imageDataUrl?: string;
+  alt?: string;
   className?: string;
 }
 
-export function PackArt({ artId, className }: PackArtProps) {
+export function PackArt({ artId, imageDataUrl, alt, className }: PackArtProps) {
+  if (typeof imageDataUrl === 'string' && SAFE_PACK_DATA_URL_RE.test(imageDataUrl)) {
+    return (
+      <img
+        src={imageDataUrl}
+        alt={alt ?? ''}
+        className={className ? `kw-pack-photo ${className}` : 'kw-pack-photo'}
+        loading="lazy"
+      />
+    );
+  }
+
   const cls = className ? `kw-pack-art ${className}` : 'kw-pack-art';
 
   if (artId === 'banana') {

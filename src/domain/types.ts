@@ -22,6 +22,7 @@ export interface Product {
   id: string;
   name: string;
   artId: PackArtId;
+  imageDataUrl?: string;
   priceCentavos: number; // integer > 0
   active: boolean;
   sortOrder: number;
@@ -207,6 +208,7 @@ export interface BestSellerRow {
   productId: string;
   productName: string;
   artId: PackArtId;
+  imageDataUrl?: string;
   packsSold: number;
   salesCentavos: number;
 }

@@ -695,7 +695,11 @@ export function ClosingFlow({
                 <div className="kw-closing-top">
                   <div className="kw-closing-product">
                     <div className="kw-product-row-pic">
-                      <PackArt artId={row.product.artId} />
+                      <PackArt
+                        artId={row.product.artId}
+                        imageDataUrl={row.product.imageDataUrl}
+                        alt={row.product.name}
+                      />
                     </div>
                     <div className="kw-product-row-text">
                       <span className="kw-product-name">

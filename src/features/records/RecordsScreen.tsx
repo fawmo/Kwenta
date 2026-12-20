@@ -23,6 +23,7 @@ import type {
   ExpenseCategory,
   Language,
   PackArtId,
+  Product,
 } from '../../domain/types';
 import { EXPENSE_CATEGORIES, formatUnits, t } from '../../i18n/copy';
 
@@ -43,6 +44,7 @@ type UnifiedEntry =
       kind: 'sale';
       id: string;
       createdAt: string;
+      productId: string;
       productName: string;
       artId: PackArtId;
       qty: number;
@@ -101,10 +103,10 @@ export function RecordsScreen({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const productArtById = useMemo(() => {
-    const map = new Map<string, PackArtId>();
+  const productById = useMemo(() => {
+    const map = new Map<string, Product>();
     for (const p of bundle.products) {
-      map.set(p.id, p.artId);
+      map.set(p.id, p);
     }
     return map;
   }, [bundle.products]);
@@ -123,8 +125,9 @@ export function RecordsScreen({
         kind: 'sale',
         id: s.id,
         createdAt: s.createdAt,
+        productId: s.productId,
         productName: s.productNameSnapshot,
-        artId: productArtById.get(s.productId) ?? 'pack',
+        artId: productById.get(s.productId)?.artId ?? 'pack',
         qty: s.qty,
         unitPriceCentavos: s.unitPriceCentavos,
         totalCentavos: s.qty * s.unitPriceCentavos,
@@ -168,7 +171,7 @@ export function RecordsScreen({
     bundle.puhunanEntries,
     bundle.expenses,
     snapshot.businessDate,
-    productArtById,
+    productById,
   ]);
 
   const filteredEntries = useMemo(() => {
@@ -372,6 +375,7 @@ export function RecordsScreen({
             const timeLabel = formatManilaTime(entry.createdAt);
 
             if (entry.kind === 'sale') {
+              const product = productById.get(entry.productId);
               const isManual = entry.source === 'logged';
               const metaParts = [
                 formatUnits(entry.qty, lang),
@@ -392,7 +396,11 @@ export function RecordsScreen({
                 >
                   <div className="kw-record-main">
                     <div className="kw-product-row-pic">
-                      <PackArt artId={entry.artId} />
+                      <PackArt
+                        artId={entry.artId}
+                        imageDataUrl={product?.imageDataUrl}
+                        alt={product?.name ?? entry.productName}
+                      />
                     </div>
                     <div className="kw-product-row-text">
                       <span className="kw-product-name">

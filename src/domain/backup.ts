@@ -1,4 +1,5 @@
 import { isValidDateKey } from './calendar';
+import { isValidProductImageDataUrl } from './imageUpload';
 import type {
   ExpenseCategory,
   KwentaBackupFileV1,
@@ -166,6 +167,7 @@ export function parseAndValidateBackup(rawText: string, byteSize?: number): Back
       !isNonEmptyString(row.id, 80) ||
       !isNonEmptyString(row.name, 120) ||
       !VALID_ARTS.has(row.artId as PackArtId) ||
+      !(row.imageDataUrl === undefined || isValidProductImageDataUrl(row.imageDataUrl)) ||
       !isPosInt(row.priceCentavos) ||
       typeof row.active !== 'boolean' ||
       !isNonNegInt(row.sortOrder) ||

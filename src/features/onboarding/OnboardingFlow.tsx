@@ -1,17 +1,23 @@
 import { useId, useState, type FormEvent } from 'react';
 import { KwentaLockup, PackArt, StorefrontArt } from '../../design/artwork';
-import { Button } from '../../design/components';
+import { Button, ProductPhotoPicker } from '../../design/components';
 import { Icon } from '../../design/icons';
 import { formatPeso, parsePesoInput } from '../../domain/money';
 import type { Language, PackArtId } from '../../domain/types';
-import { formatUnits, PACK_LABELS, t } from '../../i18n/copy';
+import { formatUnits, t } from '../../i18n/copy';
 
 export interface OnboardingFlowProps {
   language: Language;
   onChangeLanguage: (lang: Language) => void;
   onCompleteSetup: (params: {
     shopName: string;
-    product: { name: string; artId: PackArtId; priceCentavos: number; openingPacks: number };
+    product: {
+      name: string;
+      artId: PackArtId;
+      imageDataUrl?: string;
+      priceCentavos: number;
+      openingPacks: number;
+    };
     initialPuhunanCentavos: number;
   }) => Promise<void>;
   onTryDemo: () => Promise<void>;
@@ -19,8 +25,6 @@ export interface OnboardingFlowProps {
 }
 
 type OnboardingStep = 'welcome' | 1 | 2 | 3;
-
-const PACK_IDS: PackArtId[] = ['banana', 'crisps', 'sweets', 'pack'];
 
 function parseWholePacks(raw: string): { ok: true; value: number } | { ok: false } {
   const trimmed = raw.trim();
@@ -47,6 +51,7 @@ export function OnboardingFlow({
   const [shopError, setShopError] = useState('');
 
   const [artId, setArtId] = useState<PackArtId>('banana');
+  const [imageDataUrl, setImageDataUrl] = useState<string | undefined>(undefined);
   const [productName, setProductName] = useState('');
   const [priceInput, setPriceInput] = useState('');
   const [openingInput, setOpeningInput] = useState('');
@@ -171,6 +176,7 @@ export function OnboardingFlow({
         product: {
           name: productName.trim(),
           artId,
+          ...(imageDataUrl ? { imageDataUrl } : {}),
           priceCentavos: parsedPrice.centavos,
           openingPacks: parsedOpening.value,
         },
@@ -360,32 +366,15 @@ export function OnboardingFlow({
         </div>
 
         <div className="kw-field">
-          <span className="kw-label">{t(language, 'Larawan ng pakete', 'Pack illustration')}</span>
-          <div
-            className="kw-art-grid"
-            role="radiogroup"
-            aria-label={t(language, 'Larawan ng pakete', 'Pack illustration')}
-          >
-            {PACK_IDS.map((id) => {
-              const active = artId === id;
-              const label = t(language, PACK_LABELS[id].fil, PACK_LABELS[id].en);
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  className={active ? 'kw-art-option kw-art-option--active' : 'kw-art-option'}
-                  onClick={() => setArtId(id)}
-                >
-                  <span className="kw-art-option-pic">
-                    <PackArt artId={id} />
-                  </span>
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <span className="kw-label">{t(language, 'Larawan ng paninda', 'Product photo')}</span>
+          <ProductPhotoPicker
+            lang={language}
+            artId={artId}
+            imageDataUrl={imageDataUrl}
+            onSelectArt={setArtId}
+            onChangeImage={setImageDataUrl}
+            disabled={busy}
+          />
         </div>
 
         <div className="kw-field">
@@ -525,7 +514,7 @@ export function OnboardingFlow({
 
         <div className="kw-row">
           <span className="kw-product-row-pic">
-            <PackArt artId={artId} />
+            <PackArt artId={artId} imageDataUrl={imageDataUrl} alt={productName.trim()} />
           </span>
           <div className="kw-product-row-text kw-grow">
             <span className="kw-product-name">{productName.trim()}</span>

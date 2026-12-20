@@ -529,7 +529,11 @@ export function ReportsScreen({
                 <div className="kw-best-seller-top">
                   <div className="kw-record-main">
                     <div className="kw-product-row-pic">
-                      <PackArt artId={item.artId} />
+                      <PackArt
+                        artId={item.artId}
+                        imageDataUrl={item.imageDataUrl}
+                        alt={item.productName}
+                      />
                     </div>
                     <div className="kw-product-row-text">
                       <span className="kw-product-name">{item.productName}</span>

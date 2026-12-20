@@ -2,11 +2,15 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type ButtonHTMLAttributes,
+  type ChangeEvent,
   type ReactNode,
 } from 'react';
-import type { Language } from '../domain/types';
-import { t } from '../i18n/copy';
+import { processProductImageFile } from '../domain/imageUpload';
+import type { Language, PackArtId } from '../domain/types';
+import { PACK_LABELS, t } from '../i18n/copy';
+import { PackArt } from './artwork';
 import { Icon, type IconName } from './icons';
 
 export type ButtonVariant = 'primary' | 'mango' | 'secondary' | 'ghost' | 'danger';
@@ -328,5 +332,162 @@ export function TabBar({ activeTab, onSelect, lang }: TabBarProps) {
         );
       })}
     </nav>
+  );
+}
+
+export interface ProductPhotoPickerProps {
+  lang: Language;
+  artId: PackArtId;
+  imageDataUrl?: string;
+  onSelectArt: (artId: PackArtId) => void;
+  onChangeImage: (dataUrl: string | undefined) => void;
+  disabled?: boolean;
+}
+
+const PRESET_PACK_ARTS: PackArtId[] = ['banana', 'crisps', 'sweets', 'pack'];
+
+export function ProductPhotoPicker({
+  lang,
+  artId,
+  imageDataUrl,
+  onSelectArt,
+  onChangeImage,
+  disabled = false,
+}: ProductPhotoPickerProps) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [processing, setProcessing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+
+    setError(null);
+    setProcessing(true);
+    try {
+      const result = await processProductImageFile(file);
+      if (result.ok) {
+        onChangeImage(result.dataUrl);
+      } else if (result.errorCode === 'too_large') {
+        setError(
+          t(
+            lang,
+            'Masyadong malaki ang larawan. Pumili ng hanggang 5 MB lang.',
+            'Photo is too large. Choose an image up to 5 MB.',
+          ),
+        );
+      } else if (result.errorCode === 'invalid_type') {
+        setError(
+          t(
+            lang,
+            'Hindi suportado ang file na ito. Gumamit ng JPG, PNG, o WebP.',
+            'Unsupported file type. Please use JPG, PNG, or WebP.',
+          ),
+        );
+      } else {
+        setError(
+          t(
+            lang,
+            'Hindi mabasa ang larawan. Subukan ang ibang file.',
+            'Could not read that image. Please try another file.',
+          ),
+        );
+      }
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const isBusy = disabled || processing;
+
+  return (
+    <div className="kw-photo-picker">
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        className="sr-only"
+        onChange={handleFileChange}
+        disabled={isBusy}
+      />
+
+      <div className="kw-photo-picker-top">
+        <div className="kw-photo-preview">
+          <PackArt artId={artId} imageDataUrl={imageDataUrl} />
+        </div>
+        <div className="kw-photo-actions">
+          <div className="kw-photo-btns">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => fileRef.current?.click()}
+              disabled={isBusy}
+            >
+              <Icon name="camera" />
+              <span>
+                {t(
+                  lang,
+                  imageDataUrl ? 'Palitan ang larawan' : 'Mag-upload ng larawan',
+                  imageDataUrl ? 'Change photo' : 'Upload photo',
+                )}
+              </span>
+            </Button>
+            {imageDataUrl && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setError(null);
+                  onChangeImage(undefined);
+                }}
+                disabled={isBusy}
+              >
+                <Icon name="trash" />
+                <span>{t(lang, 'Alisin', 'Remove')}</span>
+              </Button>
+            )}
+          </div>
+          <span className="kw-sub">
+            {t(lang, 'JPG, PNG, o WebP · hanggang 5 MB', 'JPG, PNG, or WebP · up to 5 MB')}
+          </span>
+        </div>
+      </div>
+
+      {error && (
+        <div className="kw-field-error" role="alert">
+          {error}
+        </div>
+      )}
+
+      <span className="kw-sub">
+        {t(lang, 'O pumili ng nakahandang larawan', 'Or pick a built-in picture')}
+      </span>
+
+      <div className="kw-thumbs">
+        {PRESET_PACK_ARTS.map((id) => {
+          const selected = !imageDataUrl && artId === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              className={selected ? 'kw-art-option kw-art-option--active' : 'kw-art-option'}
+              aria-pressed={selected}
+              disabled={isBusy}
+              onClick={() => {
+                setError(null);
+                onSelectArt(id);
+                onChangeImage(undefined);
+              }}
+            >
+              <PackArt artId={id} className="kw-art-option-pic" />
+              <span>{t(lang, PACK_LABELS[id].fil, PACK_LABELS[id].en)}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }

@@ -5,6 +5,7 @@ import {
   validateAndComputeClosing
 } from '../domain/calculations';
 import { getManilaDateKey, isValidDateKey } from '../domain/calendar';
+import { isValidProductImageDataUrl } from '../domain/imageUpload';
 import type {
   BackupMetadata,
   BusinessDay,
@@ -63,6 +64,16 @@ function assertNonNegativeInt(value: number, label: string): void {
   if (!Number.isInteger(value) || value < 0) {
     throw new Error(`${label} must be a non-negative integer`);
   }
+}
+
+function validateOptionalImageDataUrl(imageDataUrl: string | undefined): string | undefined {
+  if (imageDataUrl === undefined || imageDataUrl === '') {
+    return undefined;
+  }
+  if (!isValidProductImageDataUrl(imageDataUrl)) {
+    throw new Error('Invalid product image data URL');
+  }
+  return imageDataUrl;
 }
 
 function slugifyShopName(name: string): string {
@@ -212,6 +223,7 @@ export async function initializeShop(
     product: {
       name: string;
       artId: PackArtId;
+      imageDataUrl?: string;
       priceCentavos: number;
       openingPacks: number;
     };
@@ -230,6 +242,7 @@ export async function initializeShop(
   }
   assertPositiveInt(params.product.priceCentavos, 'Product price');
   assertNonNegativeInt(params.product.openingPacks, 'Opening packs');
+  const validatedImageDataUrl = validateOptionalImageDataUrl(params.product.imageDataUrl);
   if (params.initialPuhunanCentavos !== undefined) {
     assertNonNegativeInt(params.initialPuhunanCentavos, 'Initial puhunan');
   }
@@ -260,6 +273,7 @@ export async function initializeShop(
       id: generateId(),
       name: productName,
       artId: params.product.artId,
+      ...(validatedImageDataUrl ? { imageDataUrl: validatedImageDataUrl } : {}),
       priceCentavos: params.product.priceCentavos,
       active: true,
       sortOrder: 0,
@@ -604,6 +618,7 @@ export async function addProduct(
   params: {
     name: string;
     artId: PackArtId;
+    imageDataUrl?: string;
     priceCentavos: number;
     openingPacks: number;
     businessDate: string;
@@ -617,6 +632,7 @@ export async function addProduct(
   assertPositiveInt(params.priceCentavos, 'Product price');
   assertNonNegativeInt(params.openingPacks, 'Opening packs');
   assertDateKey(params.businessDate);
+  const validatedImageDataUrl = validateOptionalImageDataUrl(params.imageDataUrl);
   const now = new Date().toISOString();
 
   return database.transaction(
@@ -630,6 +646,7 @@ export async function addProduct(
         id: generateId(),
         name,
         artId: params.artId,
+        ...(validatedImageDataUrl ? { imageDataUrl: validatedImageDataUrl } : {}),
         priceCentavos: params.priceCentavos,
         active: true,
         sortOrder: maxSort + 1,
@@ -654,7 +671,13 @@ export async function addProduct(
 }
 
 export async function updateProduct(
-  params: { id: string; name: string; artId: PackArtId; priceCentavos: number },
+  params: {
+    id: string;
+    name: string;
+    artId: PackArtId;
+    imageDataUrl?: string | null;
+    priceCentavos: number;
+  },
   database: KwentaDatabase = db
 ): Promise<Product> {
   const name = params.name.trim();
@@ -662,6 +685,14 @@ export async function updateProduct(
     throw new Error('Product name is required');
   }
   assertPositiveInt(params.priceCentavos, 'Product price');
+  if (
+    params.imageDataUrl !== undefined &&
+    params.imageDataUrl !== null &&
+    params.imageDataUrl !== '' &&
+    !isValidProductImageDataUrl(params.imageDataUrl)
+  ) {
+    throw new Error('Invalid product image data URL');
+  }
   const now = new Date().toISOString();
 
   return database.transaction('rw', [database.products, database.backupMeta], async () => {
@@ -676,6 +707,12 @@ export async function updateProduct(
       artId: params.artId,
       priceCentavos: params.priceCentavos
     };
+
+    if (params.imageDataUrl === null || params.imageDataUrl === '') {
+      delete updated.imageDataUrl;
+    } else if (params.imageDataUrl !== undefined) {
+      updated.imageDataUrl = params.imageDataUrl;
+    }
 
     await database.products.put(updated);
     await touchBackupMeta(database, now);

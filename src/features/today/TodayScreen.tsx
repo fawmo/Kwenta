@@ -100,6 +100,7 @@ export function TodayScreen({
   const expenseNoteId = useId();
 
   const shopName = bundle.preferences?.shopName ?? '';
+  const dateLabel = formatDateWithWeekday(snapshot.businessDate, lang);
   const isDemo = Boolean(bundle.preferences?.isDemo);
   const viewMode: ProductViewMode = bundle.preferences?.productView ?? 'grid';
   const showUnclosedPriorBanner = !snapshot.isClosed && snapshot.businessDate < realTodayKey;
@@ -535,8 +536,8 @@ export function TodayScreen({
       >
         <div className="kw-hero-lead">
           <div className="kw-hero-eyebrow">
-            <span>{shopName}</span>
-            <span>{formatDateWithWeekday(snapshot.businessDate, lang)}</span>
+            <span>{t(lang, 'Buod ngayong araw', 'Daily ledger')}</span>
+            <span>{snapshot.isClosed ? t(lang, 'Sarado na', 'Closed') : dateLabel}</span>
           </div>
           <div className="kw-hero-hint">
             {isLoss && <Icon name="info" />}
@@ -643,7 +644,11 @@ export function TodayScreen({
                   )}
                 >
                   <span className="kw-product-tile-pic">
-                    <PackArt artId={row.product.artId} />
+                    <PackArt
+                      artId={row.product.artId}
+                      imageDataUrl={row.product.imageDataUrl}
+                      alt={row.product.name}
+                    />
                   </span>
                   <span className="kw-product-name">{row.product.name}</span>
                   <span className="kw-product-meta num">
@@ -704,7 +709,11 @@ export function TodayScreen({
                   onClick={() => openSaleSheet(row)}
                 >
                   <span className="kw-product-row-pic">
-                    <PackArt artId={row.product.artId} />
+                    <PackArt
+                      artId={row.product.artId}
+                      imageDataUrl={row.product.imageDataUrl}
+                      alt={row.product.name}
+                    />
                   </span>
                   <span className="kw-product-row-text">
                     <span className="kw-product-name">{row.product.name}</span>
@@ -878,7 +887,11 @@ export function TodayScreen({
           <form className="kw-stack" onSubmit={handleSubmitSale} noValidate>
             <div className="kw-row">
               <span className="kw-product-row-pic">
-                <PackArt artId={selectedSaleRow.product.artId} />
+                <PackArt
+                  artId={selectedSaleRow.product.artId}
+                  imageDataUrl={selectedSaleRow.product.imageDataUrl}
+                  alt={selectedSaleRow.product.name}
+                />
               </span>
               <div className="kw-product-row-text kw-grow">
                 <span className="kw-product-name">{selectedSaleRow.product.name}</span>
@@ -995,7 +1008,11 @@ export function TodayScreen({
           <form className="kw-stack" onSubmit={handleSubmitRestock} noValidate>
             <div className="kw-row">
               <span className="kw-product-row-pic">
-                <PackArt artId={selectedRestockRow.product.artId} />
+                <PackArt
+                  artId={selectedRestockRow.product.artId}
+                  imageDataUrl={selectedRestockRow.product.imageDataUrl}
+                  alt={selectedRestockRow.product.name}
+                />
               </span>
               <div className="kw-product-row-text kw-grow">
                 <span className="kw-product-name">{selectedRestockRow.product.name}</span>

@@ -7,11 +7,17 @@ import {
   type ShopStateBundle,
 } from '../../db/repository';
 import { PackArt } from '../../design/artwork';
-import { BottomSheet, Button, ProgressBar, Stepper } from '../../design/components';
+import {
+  BottomSheet,
+  Button,
+  ProductPhotoPicker,
+  ProgressBar,
+  Stepper,
+} from '../../design/components';
 import { Icon } from '../../design/icons';
 import { centavosToPesosInput, formatPeso, parsePesoInput } from '../../domain/money';
 import type { DaySnapshot, Language, PackArtId, ProductDaySummary } from '../../domain/types';
-import { formatUnits, PACK_LABELS, t } from '../../i18n/copy';
+import { formatUnits, t } from '../../i18n/copy';
 
 export interface ProductsScreenProps {
   bundle: ShopStateBundle;
@@ -21,8 +27,6 @@ export interface ProductsScreenProps {
   onAnnounce: (msg: string) => void;
   onOpenClosing: () => void;
 }
-
-const PACK_IDS: PackArtId[] = ['banana', 'crisps', 'sweets', 'pack'];
 
 function parseWholePacks(raw: string): { ok: true; value: number } | { ok: false } {
   const trimmed = raw.trim();
@@ -49,6 +53,7 @@ export function ProductsScreen({
   const [editorMode, setEditorMode] = useState<'closed' | 'add' | 'edit'>('closed');
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [artId, setArtId] = useState<PackArtId>('banana');
+  const [imageDataUrl, setImageDataUrl] = useState<string | undefined>(undefined);
   const [nameInput, setNameInput] = useState('');
   const [priceInput, setPriceInput] = useState('');
   const [openingInput, setOpeningInput] = useState('');
@@ -96,6 +101,7 @@ export function ProductsScreen({
     setEditorMode('add');
     setEditingProductId(null);
     setArtId('banana');
+    setImageDataUrl(undefined);
     setNameInput('');
     setPriceInput('');
     setOpeningInput('');
@@ -107,6 +113,7 @@ export function ProductsScreen({
     setEditorMode('edit');
     setEditingProductId(row.product.id);
     setArtId(row.product.artId);
+    setImageDataUrl(row.product.imageDataUrl);
     setNameInput(row.product.name);
     setPriceInput(centavosToPesosInput(row.product.priceCentavos));
     setOpeningInput('');
@@ -158,6 +165,7 @@ export function ProductsScreen({
         await addProduct({
           name: nameInput.trim(),
           artId,
+          ...(imageDataUrl ? { imageDataUrl } : {}),
           priceCentavos: parsedPrice.centavos,
           openingPacks: parsedOpening.value,
           businessDate: snapshot.businessDate,
@@ -172,6 +180,7 @@ export function ProductsScreen({
           id: editingProductId,
           name: nameInput.trim(),
           artId,
+          imageDataUrl: imageDataUrl ?? null,
           priceCentavos: parsedPrice.centavos,
         });
         await onRefresh();
@@ -332,7 +341,11 @@ export function ProductsScreen({
               <div key={row.product.id} className="kw-card">
                 <div className="kw-row">
                   <span className="kw-product-row-pic">
-                    <PackArt artId={row.product.artId} />
+                    <PackArt
+                      artId={row.product.artId}
+                      imageDataUrl={row.product.imageDataUrl}
+                      alt={row.product.name}
+                    />
                   </span>
                   <div className="kw-product-row-text kw-grow">
                     <span className="kw-product-name">{row.product.name}</span>
@@ -417,32 +430,15 @@ export function ProductsScreen({
       >
         <form className="kw-stack" onSubmit={handleSaveProduct} noValidate>
           <div className="kw-field">
-            <span className="kw-label">{t(lang, 'Larawan ng pakete', 'Pack illustration')}</span>
-            <div
-              className="kw-art-grid"
-              role="radiogroup"
-              aria-label={t(lang, 'Larawan ng pakete', 'Pack illustration')}
-            >
-              {PACK_IDS.map((id) => {
-                const active = artId === id;
-                const label = t(lang, PACK_LABELS[id].fil, PACK_LABELS[id].en);
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    className={active ? 'kw-art-option kw-art-option--active' : 'kw-art-option'}
-                    onClick={() => setArtId(id)}
-                  >
-                    <span className="kw-art-option-pic">
-                      <PackArt artId={id} />
-                    </span>
-                    <span>{label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <span className="kw-label">{t(lang, 'Larawan ng paninda', 'Product photo')}</span>
+            <ProductPhotoPicker
+              lang={lang}
+              artId={artId}
+              imageDataUrl={imageDataUrl}
+              onSelectArt={setArtId}
+              onChangeImage={setImageDataUrl}
+              disabled={busy}
+            />
           </div>
 
           <div className="kw-field">
@@ -618,7 +614,11 @@ export function ProductsScreen({
           <form className="kw-stack" onSubmit={handleSubmitRestock} noValidate>
             <div className="kw-row">
               <span className="kw-product-row-pic">
-                <PackArt artId={restockRow.product.artId} />
+                <PackArt
+                  artId={restockRow.product.artId}
+                  imageDataUrl={restockRow.product.imageDataUrl}
+                  alt={restockRow.product.name}
+                />
               </span>
               <div className="kw-product-row-text kw-grow">
                 <span className="kw-product-name">{restockRow.product.name}</span>

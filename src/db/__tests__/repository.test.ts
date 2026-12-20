@@ -479,4 +479,122 @@ describe('Kwenta IndexedDB repository', () => {
     expect(snapshotFor(undoneState, TODAY).totalPacksSold).toBe(15);
     expect(snapshotFor(undoneState, TODAY).totalRemainingPacks).toBe(35);
   });
+
+  it('saves, updates, clears, validates, and restores product imageDataUrl across .kwenta backups', async () => {
+    const img1 = 'data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=';
+    const img2 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
+    const svgPayload = 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=';
+
+    // Reject SVG on initializeShop
+    await expect(
+      initializeShop(
+        {
+          shopName: 'Photo Shop',
+          language: 'fil',
+          product: {
+            name: 'Banana chips',
+            artId: 'banana',
+            imageDataUrl: svgPayload,
+            priceCentavos: 2500,
+            openingPacks: 20
+          },
+          businessDate: TODAY
+        },
+        testDb
+      )
+    ).rejects.toThrow(/Invalid product image data URL/);
+
+    // Save valid imageDataUrl on initializeShop
+    const init = await initializeShop(
+      {
+        shopName: 'Photo Shop',
+        language: 'fil',
+        product: {
+          name: 'Banana chips',
+          artId: 'banana',
+          imageDataUrl: img1,
+          priceCentavos: 2500,
+          openingPacks: 20
+        },
+        businessDate: TODAY
+      },
+      testDb
+    );
+    const firstProdId = init.products[0].id;
+    expect(init.products[0].imageDataUrl).toBe(img1);
+
+    // Save valid imageDataUrl on addProduct and reject invalid
+    await expect(
+      addProduct(
+        {
+          name: 'Bad item',
+          artId: 'pack',
+          imageDataUrl: svgPayload,
+          priceCentavos: 1000,
+          openingPacks: 5,
+          businessDate: TODAY
+        },
+        testDb
+      )
+    ).rejects.toThrow(/Invalid product image data URL/);
+
+    const secondProd = await addProduct(
+      {
+        name: 'Chicharon',
+        artId: 'crisps',
+        imageDataUrl: img2,
+        priceCentavos: 3500,
+        openingPacks: 15,
+        businessDate: TODAY
+      },
+      testDb
+    );
+    expect(secondProd.imageDataUrl).toBe(img2);
+
+    // updateProduct with undefined leaves imageDataUrl unchanged
+    const unchanged = await updateProduct(
+      { id: firstProdId, name: 'Sweet Banana Chips', artId: 'banana', priceCentavos: 2600 },
+      testDb
+    );
+    expect(unchanged.imageDataUrl).toBe(img1);
+
+    // updateProduct with new valid imageDataUrl updates it
+    const replaced = await updateProduct(
+      { id: firstProdId, name: 'Sweet Banana Chips', artId: 'banana', priceCentavos: 2600, imageDataUrl: img2 },
+      testDb
+    );
+    expect(replaced.imageDataUrl).toBe(img2);
+
+    // updateProduct with SVG rejects
+    await expect(
+      updateProduct(
+        { id: firstProdId, name: 'Sweet Banana Chips', artId: 'banana', priceCentavos: 2600, imageDataUrl: svgPayload },
+        testDb
+      )
+    ).rejects.toThrow(/Invalid product image data URL/);
+
+    // Export backup while firstProd has img2 and secondProd has img2
+    const exported = await exportBackupFile(testDb);
+    const parsed = parseAndValidateBackup(exported.content);
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+
+    // Clear imageDataUrl with null and ''
+    const clearedNull = await updateProduct(
+      { id: firstProdId, name: 'Sweet Banana Chips', artId: 'banana', priceCentavos: 2600, imageDataUrl: null },
+      testDb
+    );
+    expect(clearedNull.imageDataUrl).toBeUndefined();
+
+    const clearedEmpty = await updateProduct(
+      { id: secondProd.id, name: 'Chicharon', artId: 'crisps', priceCentavos: 3500, imageDataUrl: '' },
+      testDb
+    );
+    expect(clearedEmpty.imageDataUrl).toBeUndefined();
+
+    // Restore from backup and confirm imageDataUrl is preserved
+    const restored = await applyBackupRestore(parsed.backup, testDb);
+    expect(restored.products.find((p) => p.id === firstProdId)?.imageDataUrl).toBe(img2);
+    expect(restored.products.find((p) => p.id === secondProd.id)?.imageDataUrl).toBe(img2);
+  });
 });
