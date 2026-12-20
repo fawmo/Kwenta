@@ -247,7 +247,7 @@ export async function initializeShop(
       id: 'default',
       shopName,
       language: params.language,
-      theme: 'system',
+      theme: 'light',
       textSize: 'standard',
       productView: 'grid',
       onboarded: true,

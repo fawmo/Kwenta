@@ -15,11 +15,11 @@ export function TallyMark({ className }: ArtProps) {
       <rect x="0" y="0" width="44" height="44" rx="13" fill="currentColor" />
       <g fill="none" strokeLinecap="round" strokeWidth="3.65">
         <path
-          stroke="var(--tallies, #FFFEFA)"
+          stroke="var(--tallies, #FAF8F5)"
           d="M10.9 14v18.1M18.3 11.7v19.8M25.7 11.5v20.1M33.1 12v17.7"
         />
         <path
-          stroke="var(--slash, #FFCF56)"
+          stroke="var(--slash, #D9481E)"
           strokeWidth="4.4"
           d="M6.8 29.9 37.1 13.2"
         />
@@ -540,10 +540,10 @@ export function BackupFolderArt({ className }: ArtProps) {
           <rect x="0" y="0" width="44" height="44" rx="13" fill="var(--pine)" />
           <g fill="none" strokeLinecap="round" strokeWidth="3.65">
             <path
-              stroke="#FFFEFA"
+              stroke="var(--tallies, #FAF8F5)"
               d="M10.9 14v18.1M18.3 11.7v19.8M25.7 11.5v20.1M33.1 12v17.7"
             />
-            <path stroke="#FFCF56" strokeWidth="4.4" d="M6.8 29.9 37.1 13.2" />
+            <path stroke="var(--slash, #D9481E)" strokeWidth="4.4" d="M6.8 29.9 37.1 13.2" />
           </g>
         </g>
         <path

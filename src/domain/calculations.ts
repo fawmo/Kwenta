@@ -439,7 +439,7 @@ export function buildDemoSeedData(todayKey: string): ShopDataDump {
       id: 'default',
       shopName: 'Tindahan ni Liza',
       language: 'fil',
-      theme: 'system',
+      theme: 'light',
       textSize: 'standard',
       productView: 'grid',
       onboarded: true,

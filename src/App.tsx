@@ -84,7 +84,7 @@ export function App() {
 
   const prefs = bundle?.preferences ?? null;
   const lang: Language = prefs?.onboarded ? prefs.language : welcomeLang;
-  const theme = prefs?.theme ?? 'system';
+  const theme = prefs?.theme ?? 'light';
   const textSize = prefs?.textSize ?? 'standard';
 
   useEffect(() => {
@@ -362,9 +362,9 @@ export function App() {
     );
   }
 
-  // Main 3-tab shell
+  // Main 3-tab shell (AppShell renders the outer <header className="kw-header">)
   const header = (
-    <header className="kw-header">
+    <>
       <div className="kw-header-brand">
         <KwentaLockup />
       </div>
@@ -387,7 +387,7 @@ export function App() {
           <Icon name="gear" />
         </button>
       </div>
-    </header>
+    </>
   );
 
   return (
