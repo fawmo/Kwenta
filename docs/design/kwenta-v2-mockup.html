@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="tl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kwenta v2 — Editorial Design Showcase &amp; Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F5;
+      --surface: #FFFFFF;
+      --panel: #F2EEE8;
+      --ink: #171717;
+      --secondary: #645F58;
+      --line: #E4DFD7;
+      --pen: #C4BDB3;
+      --vermilion: #D9481E;
+      --vermilion-hover: #C03D16;
+      --vermilion-soft: #FDF0EC;
+      --cobalt: #1B4FD8;
+      --cobalt-soft: #EEF3FE;
+      --crimson: #C62828;
+      --crimson-soft: #FDECEC;
+      --amber-soft: #FEF3E2;
+      --amber-ink: #8A4B08;
+      --hero-bg: #171717;
+      --hero-ink: #FAF8F5;
+      --hero-muted: #A6A199;
+      --hero-line: rgba(255, 255, 255, 0.14);
+      --shadow-phone: 0 24px 64px -16px rgba(23, 23, 23, 0.16), 0 4px 16px -4px rgba(23, 23, 23, 0.08);
+      --shadow-card: 0 1px 2px rgba(23, 23, 23, 0.04);
+      --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+    }
+
+    [data-theme="dark"] {
+      --paper: #0F1012;
+      --surface: #18191C;
+      --panel: #202226;
+      --ink: #F3F2EF;
+      --secondary: #A19E98;
+      --line: #2B2D33;
+      --pen: #4A4D55;
+      --vermilion: #E8592C;
+      --vermilion-hover: #F26B40;
+      --vermilion-soft: #2E1913;
+      --cobalt: #6B9BFF;
+      --cobalt-soft: #1B253A;
+      --crimson: #FF7B72;
+      --crimson-soft: #361C1C;
+      --amber-soft: #332512;
+      --amber-ink: #F5B864;
+      --hero-bg: #1E2026;
+      --hero-ink: #F3F2EF;
+      --hero-muted: #9E9B95;
+      --hero-line: rgba(255, 255, 255, 0.11);
+      --shadow-phone: 0 28px 72px -16px rgba(0, 0, 0, 0.65), 0 4px 18px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      transition: transform 90ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.44;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .icon-svg {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* ================= SHELL HEADER ================= */
+    .shell-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+    }
+
+    .shell-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-wordmark {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .brand-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--secondary);
+    }
+
+    .showcase-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+    }
+
+    .showcase-tab {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--r-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .showcase-tab:hover {
+      color: var(--ink);
+    }
+
+    .showcase-tab.active {
+      background: var(--surface);
+      color: var(--cobalt);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--line);
+    }
+
+    .shell-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shell-toggle {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shell-toggle:hover {
+      border-color: var(--pen);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .showcase-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ================= TAB 1: PROTOTYPE STAGE ================= */
+    .proto-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 780px;
+    }
+
+    .jump-pill {
+      min-height: 34px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--pen);
+      color: var(--ink);
+    }
+
+    .jump-pill.active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .phone-frame {
+      width: 390px;
+      height: 812px;
+      max-height: calc(100vh - 168px);
+      min-height: 620px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow-phone);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .phone-topbar-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .phone-shop-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .phone-date-line {
+      font-size: 0.76rem;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--pen);
+    }
+
+    .icon-btn.active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .phone-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px;
+      scroll-behavior: smooth;
+    }
+
+    .phone-scroll.no-pad {
+      padding: 0;
+    }
+
+    .phone-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      flex-shrink: 0;
+      padding: 4px 8px 8px;
+    }
+
+    .phone-nav-btn {
+      min-height: 52px;
+      border-radius: var(--r-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--secondary);
+      position: relative;
+    }
+
+    .phone-nav-btn.active {
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+
+    /* ================= IN-PHONE COMPONENTS ================= */
+    .stack-12 { display: flex; flex-direction: column; gap: 12px; }
+    .stack-16 { display: flex; flex-direction: column; gap: 16px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-gap-8 { display: flex; align-items: center; gap: 8px; }
+
+    /* Hero Ledger Card */
+    .hero-ledger {
+      width: 100%;
+      text-align: left;
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      border: 1px solid var(--hero-line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-ledger-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--hero-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-eyebrow.loss {
+      color: #FF8A80;
+    }
+
+    .hero-amount {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-top: 4px;
+    }
+
+    .hero-amount.loss {
+      color: #FF8A80;
+    }
+
+    .hero-packs-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--hero-ink);
+      white-space: nowrap;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--hero-line);
+    }
+
+    .hero-metric-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hero-muted);
+      font-weight: 600;
+    }
+
+    .hero-metric-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .hero-tap-hint {
+      font-size: 0.74rem;
+      color: var(--hero-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--r-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-vermilion {
+      background: var(--vermilion);
+      color: #FFFFFF;
+    }
+
+    .btn-vermilion:hover:not(:disabled) {
+      background: var(--vermilion-hover);
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-cobalt {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-surface {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-surface:hover:not(:disabled) {
+      border-color: var(--pen);
+    }
+
+    .btn-soft-cobalt {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border: 1px solid transparent;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: var(--r-sm);
+    }
+
+    /* Quick Action Row */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-action-btn {
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .quick-action-btn:hover {
+      border-color: var(--pen);
+    }
+
+    /* View Toggle */
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--panel);
+      padding: 2px;
+    }
+
+    .view-toggle button {
+      width: 36px;
+      height: 34px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+    }
+
+    .view-toggle button.active {
+      background: var(--surface);
+      color: var(--cobalt);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Product Grid & List */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .product-grid.list-view {
+      grid-template-columns: 1fr;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .product-card.list-card {
+      flex-direction: row;
+      align-items: center;
+      padding: 10px 12px;
+      gap: 12px;
+    }
+
+    .product-card-body {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .product-card.list-card .product-card-body {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pack-art-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--r-md);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .product-card.list-card .pack-art-wrap {
+      width: 56px;
+      height: 56px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+    }
+
+    .pack-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pack-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .pack-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .pack-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stock-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .stock-pill.low {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+    }
+
+    .stock-pill.empty {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .plus-one-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--r-md);
+      background: var(--vermilion);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .plus-one-btn:hover:not(:disabled) {
+      background: var(--vermilion-hover);
+    }
+
+    .product-card.list-card .plus-one-btn {
+      width: 64px;
+      flex-shrink: 0;
+    }
+
+    /* Perforated Receipt Card */
+    .receipt-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 18px 16px;
+      position: relative;
+    }
+
+    .receipt-perforated {
+      position: relative;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 20px 16px;
+    }
+
+    .receipt-perforated::before,
+    .receipt-perforated::after {
+      content: '';
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 6px;
+      background-image: radial-gradient(circle, var(--paper) 3px, transparent 3.5px);
+      background-size: 12px 6px;
+      background-repeat: repeat-x;
+    }
+
+    .receipt-perforated::before {
+      top: -3px;
+    }
+
+    .receipt-perforated::after {
+      bottom: -3px;
+    }
+
+    .receipt-divider {
+      border: none;
+      border-top: 1px dashed var(--pen);
+      margin: 12px 0;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      padding: 4px 0;
+    }
+
+    .receipt-row.total {
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding-top: 8px;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 12px;
+    }
+
+    /* Progress bar */
+    progress.stock-progress {
+      width: 100%;
+      height: 8px;
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    progress.stock-progress::-webkit-progress-bar {
+      background: var(--panel);
+      border-radius: 999px;
+    }
+
+    progress.stock-progress::-webkit-progress-value {
+      background: var(--cobalt);
+      border-radius: 999px;
+    }
+
+    progress.stock-progress.low::-webkit-progress-value {
+      background: var(--vermilion);
+    }
+
+    progress.stock-progress::-moz-progress-bar {
+      background: var(--cobalt);
+      border-radius: 999px;
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-pill {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .filter-pill.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Ledger Entry */
+    .ledger-entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-entry:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-entry.voided {
+      opacity: 0.52;
+    }
+
+    .ledger-entry.voided .entry-title,
+    .ledger-entry.voided .entry-amount {
+      text-decoration: line-through;
+    }
+
+    .entry-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .entry-badge.sale {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .entry-badge.puhunan {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+    }
+
+    .entry-badge.expense {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    /* Alert Banners */
+    .alert-banner {
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      border: 1px solid transparent;
+    }
+
+    .alert-banner.danger {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .alert-banner.info {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border-color: var(--cobalt);
+    }
+
+    .alert-banner.warn {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      border-color: var(--amber-ink);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .stepper button {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .stepper input {
+      width: 56px;
+      height: 44px;
+      border: none;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      background: var(--paper);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Form Fields */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* In-phone Toast */
+    .phone-toast {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 72px;
+      z-index: 30;
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border: 1px solid var(--hero-line);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      font-size: 0.85rem;
+      animation: toastUp 160ms ease;
+    }
+
+    .phone-toast.no-nav {
+      bottom: 16px;
+    }
+
+    .toast-undo-btn {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      background: var(--vermilion);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    @keyframes toastUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* In-phone Sheet Modal */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 16, 18, 0.56);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-height: 86%;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 18px 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Welcome Screen */
+    .welcome-hero-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .welcome-hero-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Art Picker */
+    .art-picker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .art-option {
+      border: 2px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: var(--panel);
+      aspect-ratio: 1 / 1;
+      padding: 0;
+    }
+
+    .art-option.selected {
+      border-color: var(--cobalt);
+    }
+
+    .art-option img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Reports Bar Chart */
+    .chart-wrap {
+      width: 100%;
+      padding: 8px 0 4px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 176px;
+      display: block;
+    }
+
+    /* ================= TAB 2: ICON & ILLUSTRATION KIT ================= */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 4px 0 0;
+    }
+
+    .illus-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .illus-card {
+      grid-column: span 3;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .illus-card.featured {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+    }
+
+    .illus-media {
+      background: var(--panel);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .illus-card.featured .illus-media {
+      aspect-ratio: 16 / 9;
+    }
+
+    .illus-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .illus-caption {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    .illus-card.featured .illus-caption {
+      border-top: none;
+      border-left: 1px solid var(--line);
+      padding: 24px;
+    }
+
+    .illus-file {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cobalt);
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .icon-cell {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .icon-cell:hover {
+      background: var(--panel);
+    }
+
+    .icon-glyph-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--r-md);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .icon-name {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .icon-role {
+      font-size: 0.72rem;
+      color: var(--secondary);
+    }
+
+    /* ================= TAB 3: DESIGN SYSTEM ================= */
+    .ds-section {
+      margin-bottom: 40px;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+    }
+
+    .swatch-chip {
+      height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .swatch-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--secondary);
+    }
+
+    .ds-two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .type-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .illus-card { grid-column: span 6; }
+      .illus-card.featured { grid-template-columns: 1fr; }
+      .illus-card.featured .illus-caption { border-left: none; border-top: 1px solid var(--line); }
+      .icon-grid { grid-template-columns: repeat(4, 1fr); }
+      .ds-two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .shell-header { padding: 0 12px; }
+      .showcase-main { padding: 14px 0 36px; }
+      .showcase-main.padded-mobile { padding: 14px 14px 36px; }
+      .phone-frame {
+        width: 100%;
+        height: calc(100vh - 170px);
+        max-height: none;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+      }
+      .illus-card { grid-column: span 12; }
+      .icon-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= TOP EDITORIAL SHELL HEADER ================= -->
+  <header class="shell-header">
+    <div class="shell-header-inner">
+      <div class="brand-lockup">
+        <span id="brandLogoMount" aria-hidden="true"></span>
+        <span class="brand-wordmark">Kwenta</span>
+        <span class="brand-badge">v2 Editorial</span>
+      </div>
+
+      <nav class="showcase-tabs" role="tablist" aria-label="Showcase views">
+        <button type="button" class="showcase-tab active" data-tab="prototype" role="tab" aria-selected="true">Interactive Prototype</button>
+        <button type="button" class="showcase-tab" data-tab="kit" role="tab" aria-selected="false">Icon &amp; Illustration Kit</button>
+        <button type="button" class="showcase-tab" data-tab="system" role="tab" aria-selected="false">Design System</button>
+      </nav>
+
+      <div class="shell-controls">
+        <button type="button" id="globalLangBtn" class="shell-toggle" aria-label="Toggle language"></button>
+        <button type="button" id="globalThemeBtn" class="shell-toggle" aria-label="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN SHOWCASE CONTENT ================= -->
+  <main id="showcaseMain" class="showcase-main">
+    <!-- TAB 1: INTERACTIVE PROTOTYPE -->
+    <section id="tab-prototype" class="tab-panel active" role="tabpanel">
+      <div class="proto-stage">
+        <div id="jumpBar" class="jump-bar" aria-label="Prototype screen shortcuts"></div>
+
+        <div id="phoneFrame" class="phone-frame" aria-label="Kwenta mobile prototype">
+          <header id="phoneTopbar" class="phone-topbar"></header>
+          <div id="phoneScroll" class="phone-scroll"></div>
+          <nav id="phoneNav" class="phone-nav" aria-label="Main app tabs"></nav>
+          <div id="phoneToastHost"></div>
+          <div id="phoneSheetHost"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ICON & ILLUSTRATION KIT -->
+    <section id="tab-kit" class="tab-panel" role="tabpanel">
+      <div id="kitMount"></div>
+    </section>
+
+    <!-- TAB 3: DESIGN SYSTEM -->
+    <section id="tab-system" class="tab-panel" role="tabpanel">
+      <div id="systemMount"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. SAFE DOM & SVG ICON HELPERS (DOMParser ONLY)
+         ===================================================================== */
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      var domParser = new DOMParser();
+
+      function el(tag, attrs, children) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            var val = attrs[k];
+            if (val === undefined || val === null || val === false) return;
+            if (k === 'className') {
+              node.className = val;
+            } else if (k === 'text') {
+              node.textContent = String(val);
+            } else if (k === 'style' && typeof val === 'object') {
+              Object.keys(val).forEach(function (sk) {
+                node.style[sk] = val[sk];
+              });
+            } else if (k.indexOf('on') === 0 && typeof val === 'function') {
+              node.addEventListener(k.slice(2).toLowerCase(), val);
+            } else if (k === 'value' && (tag === 'input' || tag === 'select')) {
+              node.value = val;
+            } else if (k === 'disabled' || k === 'checked' || k === 'readOnly') {
+              node[k] = Boolean(val);
+            } else {
+              node.setAttribute(k, String(val));
+            }
+          });
+        }
+        if (children !== undefined && children !== null) {
+          var list = Array.isArray(children) ? children : [children];
+          list.forEach(function (child) {
+            if (child === null || child === undefined || child === false) return;
+            if (typeof child === 'string' || typeof child === 'number') {
+              node.appendChild(document.createTextNode(String(child)));
+            } else {
+              node.appendChild(child);
+            }
+          });
+        }
+        return node;
+      }
+
+      function parseSvg(svgMarkup) {
+        var doc = domParser.parseFromString(svgMarkup, 'image/svg+xml');
+        return document.importNode(doc.documentElement, true);
+      }
+
+      /* Kwenta Charcoal + Vermilion Tally Mark */
+      function createTallyMark(size) {
+        var s = size || 28;
+        return parseSvg(
+          '<svg xmlns="' + SVG_NS + '" width="' + s + '" height="' + s + '" viewBox="0 0 28 28" fill="none" class="icon-svg">' +
+            '<rect x="1" y="1" width="26" height="26" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>' +
+            '<path d="M7.5 8.5V19.5M11.8 8.5V19.5M16.2 8.5V19.5M20.5 8.5V19.5" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round"/>' +
+            '<path d="M5.5 18.2L22.5 9.8" stroke="var(--vermilion)" stroke-width="2.4" stroke-linecap="round"/>' +
+          '</svg>'
+        );
+      }
+
+      /* 24 Bespoke Duotone SVG UI Icons */
+      var ICON_META = [
+        { name: 'home', role: 'Ngayon / Today tab' },
+        { name: 'box', role: 'Paninda / Inventory' },
+        { name: 'receipt', role: 'Talaan / Daily summary' },
+        { name: 'plus', role: 'Quick sale +1 & add' },
+        { name: 'minus', role: 'Decrement quantity' },
+        { name: 'wallet', role: 'Puhunan / Capital' },
+        { name: 'coins', role: 'Gastos / Cash flow' },
+        { name: 'chart', role: 'Ulat / Profit trend' },
+        { name: 'settings', role: 'Preferences' },
+        { name: 'backup', role: 'Save .kwenta copy' },
+        { name: 'restore', role: 'Restore backup file' },
+        { name: 'check', role: 'Confirm & closed' },
+        { name: 'warning', role: 'Discrepancy / Loss' },
+        { name: 'undo', role: 'Undo entry / toast' },
+        { name: 'grid', role: '2-col grid view' },
+        { name: 'list', role: 'Compact list view' },
+        { name: 'sun', role: 'Light paper theme' },
+        { name: 'moon', role: 'Dark charcoal theme' },
+        { name: 'wifi', role: 'Online status' },
+        { name: 'offline', role: 'Offline-first ready' },
+        { name: 'sparkle', role: 'Best seller / Demo' },
+        { name: 'edit', role: 'Edit name / count' },
+        { name: 'export', role: 'Export CSV sheet' },
+        { name: 'arrow', role: 'Navigate / Drill in' }
+      ];
+
+      var ICON_SHAPES = {
+        home:
+          '<path d="M4.5 10.5L12 4.5L19.5 10.5V19.5C19.5 20.05 19.05 20.5 18.5 20.5H5.5C4.95 20.5 4.5 20.05 4.5 19.5V10.5Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M3.5 10.8L12 4L20.5 10.8M5.2 9.5V19.5C5.2 20.05 5.65 20.5 6.2 20.5H17.8C18.35 20.5 18.8 20.05 18.8 19.5V9.5M9.5 20.5V14.5C9.5 13.95 9.95 13.5 10.5 13.5H13.5C14.05 13.5 14.5 13.95 14.5 14.5V20.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        box:
+          '<path d="M4.5 8.5L12 4.5L19.5 8.5V16.5L12 20.5L4.5 16.5V8.5Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M4.5 8.5L12 4.5L19.5 8.5V16.5L12 20.5L4.5 16.5V8.5ZM4.5 8.5L12 12.5L19.5 8.5M12 12.5V20.5M8.2 6.5L15.8 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        receipt:
+          '<path d="M5.5 4.5H18.5V20L16 18.3L13.5 20L12 18.8L10.5 20L8 18.3L5.5 20V4.5Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M5.5 4.5H18.5V20L16 18.3L13.5 20L12 18.8L10.5 20L8 18.3L5.5 20V4.5ZM8.5 9H15.5M8.5 12.5H15.5M8.5 15.8H12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        plus:
+          '<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M12 7.5V16.5M7.5 12H16.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        minus:
+          '<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M7.5 12H16.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        wallet:
+          '<rect x="3.5" y="6.5" width="17" height="12.5" rx="2.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M5.5 6.5V5.5C5.5 4.67 6.17 4 7 4H16.5C17.33 4 18 4.67 18 5.5V6.5M3.5 8.5C3.5 7.4 4.4 6.5 5.5 6.5H18.5C19.6 6.5 20.5 7.4 20.5 8.5V17C20.5 18.1 19.6 19 18.5 19H5.5C4.4 19 3.5 18.1 3.5 17V8.5ZM15.5 12.75H20.5M16 12.75H16.05" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        coins:
+          '<ellipse cx="9.5" cy="8" rx="5" ry="2.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<circle cx="15.5" cy="14.5" r="4.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M4.5 8C4.5 9.38 6.74 10.5 9.5 10.5C12.26 10.5 14.5 9.38 14.5 8C14.5 6.62 12.26 5.5 9.5 5.5C6.74 5.5 4.5 6.62 4.5 8ZM4.5 8V15C4.5 16.25 6.4 17.28 8.9 17.46M4.5 11.5C4.5 12.7 6.2 13.7 8.5 13.95M14.5 8V9.5M20 14.5C20 16.99 17.99 19 15.5 19C13.01 19 11 16.99 11 14.5C11 12.01 13.01 10 15.5 10C17.99 10 20 12.01 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        chart:
+          '<rect x="5" y="12.5" width="3.5" height="6.5" rx="1" fill="currentColor" fill-opacity="0.14"/>' +
+          '<rect x="10.25" y="8.5" width="3.5" height="10.5" rx="1" fill="currentColor" fill-opacity="0.14"/>' +
+          '<rect x="15.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M3.5 19H20.5M5 19V13C5 12.45 5.45 12 6 12H7.5C8.05 12 8.5 12.45 8.5 13V19M10.25 19V9C10.25 8.45 10.7 8 11.25 8H12.75C13.3 8 13.75 8.45 13.75 9V19M15.5 19V5.5C15.5 4.95 15.95 4.5 16.5 4.5H18C18.55 4.5 19 4.95 19 5.5V19" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        settings:
+          '<circle cx="12" cy="12" r="3.2" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M12 15.2C13.77 15.2 15.2 13.77 15.2 12C15.2 10.23 13.77 8.8 12 8.8C10.23 8.8 8.8 10.23 8.8 12C8.8 13.77 10.23 15.2 12 15.2ZM19.4 15A1.65 1.65 0 0 0 19.73 16.82L19.79 16.88A2 2 0 1 1 16.96 19.71L16.9 19.65A1.65 1.65 0 0 0 15.08 19.32A1.65 1.65 0 0 0 14.08 20.83V21A2 2 0 1 1 10.08 21V20.91A1.65 1.65 0 0 0 9 19.4A1.65 1.65 0 0 0 7.18 19.73L7.12 19.79A2 2 0 1 1 4.29 16.96L4.35 16.9A1.65 1.65 0 0 0 4.68 15.08A1.65 1.65 0 0 0 3.17 14.08H3A2 2 0 1 1 3 10.08H3.09A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.27 7.18L4.21 7.12A2 2 0 1 1 7.04 4.29L7.1 4.35A1.65 1.65 0 0 0 8.92 4.68H9A1.65 1.65 0 0 0 10 3.17V3A2 2 0 1 1 14 3V3.09A1.65 1.65 0 0 0 15 4.6A1.65 1.65 0 0 0 16.82 4.27L16.88 4.21A2 2 0 1 1 19.71 7.04L19.65 7.1A1.65 1.65 0 0 0 19.32 8.92V9A1.65 1.65 0 0 0 20.83 10H21A2 2 0 1 1 21 14H20.91A1.65 1.65 0 0 0 19.4 15Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        backup:
+          '<path d="M5 14.5H19V18.5C19 19.33 18.33 20 17.5 20H6.5C5.67 20 5 19.33 5 18.5V14.5Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M12 4V14.5M12 14.5L8.2 10.8M12 14.5L15.8 10.8M4.5 15.5V18C4.5 19.1 5.4 20 6.5 20H17.5C18.6 20 19.5 19.1 19.5 18V15.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        restore:
+          '<circle cx="12" cy="12.5" r="7.2" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M4.5 12.5A7.5 7.5 0 1 0 6.7 7.2L4.5 9.4M4.5 5.2V9.4H8.7M12 9V13L14.8 14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        check:
+          '<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M8 12.4L10.8 15.2L16.5 9.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        warning:
+          '<path d="M12 4.2L20.2 18.8H3.8L12 4.2Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M10.7 5.2L3.6 17.8C3.05 18.78 3.76 20 4.88 20H19.12C20.24 20 20.95 18.78 20.4 17.8L13.3 5.2C12.74 4.2 11.26 4.2 10.7 5.2ZM12 9.5V13.8M12 16.8H12.01" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        undo:
+          '<path d="M5 9.5H14.5C17.26 9.5 19.5 11.74 19.5 14.5C19.5 17.26 17.26 19.5 14.5 19.5H9.5V9.5Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M8.5 5.5L4.5 9.5L8.5 13.5M4.5 9.5H14.2C17.13 9.5 19.5 11.87 19.5 14.8C19.5 17.4 17.4 19.5 14.8 19.5H10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        grid:
+          '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M5.5 4H9C9.83 4 10.5 4.67 10.5 5.5V9C10.5 9.83 9.83 10.5 9 10.5H5.5C4.67 10.5 4 9.83 4 9V5.5C4 4.67 4.67 4 5.5 4ZM15 4H18.5C19.33 4 20 4.67 20 5.5V9C20 9.83 19.33 10.5 18.5 10.5H15C14.17 10.5 13.5 9.83 13.5 9V5.5C13.5 4.67 14.17 4 15 4ZM5.5 13.5H9C9.83 13.5 10.5 14.17 10.5 15V18.5C10.5 19.33 9.83 20 9 20H5.5C4.67 20 4 19.33 4 18.5V15C4 14.17 4.67 13.5 5.5 13.5ZM15 13.5H18.5C19.33 13.5 20 14.17 20 15V18.5C20 19.33 19.33 20 18.5 20H15C14.17 20 13.5 19.33 13.5 18.5V15C13.5 14.17 14.17 13.5 15 13.5Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        list:
+          '<rect x="4" y="5" width="16" height="4" rx="1.2" fill="currentColor" fill-opacity="0.14"/>' +
+          '<rect x="4" y="15" width="16" height="4" rx="1.2" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M8.5 7H19.5M8.5 12H19.5M8.5 17H19.5M4.5 7H4.55M4.5 12H4.55M4.5 17H4.55" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        sun:
+          '<circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M12 16.2C14.32 16.2 16.2 14.32 16.2 12C16.2 9.68 14.32 7.8 12 7.8C9.68 7.8 7.8 9.68 7.8 12C7.8 14.32 9.68 16.2 12 16.2ZM12 3V4.8M12 19.2V21M4.8 12H3M21 12H19.2M6.9 6.9L5.6 5.6M18.4 18.4L17.1 17.1M17.1 6.9L18.4 5.6M5.6 18.4L6.9 17.1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        moon:
+          '<path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5A7.5 7.5 0 1 0 19.5 14.2Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5A7.5 7.5 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        wifi:
+          '<path d="M5 10.5C9 7 15 7 19 10.5L12 18.5L5 10.5Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M3.5 9.2C8.3 4.8 15.7 4.8 20.5 9.2M6.8 12.6C9.7 10 14.3 10 17.2 12.6M10.1 16C11.2 15 12.8 15 13.9 16M12 19H12.01" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        offline:
+          '<rect x="4" y="6" width="16" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M3.5 9.2C5.2 7.6 7.3 6.6 9.5 6.2M14.5 6.2C16.7 6.6 18.8 7.6 20.5 9.2M6.8 12.6C7.8 11.7 8.9 11.1 10.2 10.8M15.8 11.6C16.3 11.9 16.8 12.2 17.2 12.6M10.2 16C11.2 15.1 12.8 15.1 13.8 16M12 19H12.01M4 4L20 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        sparkle:
+          '<path d="M12 3.5L14.2 9.8L20.5 12L14.2 14.2L12 20.5L9.8 14.2L3.5 12L9.8 9.8L12 3.5Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M12 3.5L14.2 9.8L20.5 12L14.2 14.2L12 20.5L9.8 14.2L3.5 12L9.8 9.8L12 3.5ZM18.5 4.5V7.5M17 6H20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        edit:
+          '<path d="M15.5 5.5L18.5 8.5L9 18H6V15L15.5 5.5Z" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M14.8 5.2L18.8 9.2L9.2 18.8H5.2V14.8L14.8 5.2ZM12.5 7.5L16.5 11.5M5 20.5H19.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        export:
+          '<rect x="5" y="4" width="14" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M14 4H7.5C6.12 4 5 5.12 5 6.5V17.5C5 18.88 6.12 20 7.5 20H16.5C17.88 20 19 18.88 19 17.5V12M12 13L19.5 5.5M14.8 5.5H19.5V10.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>',
+        arrow:
+          '<circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.14"/>' +
+          '<path d="M7.5 12H16.5M12.8 8.2L16.6 12L12.8 15.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>'
+      };
+
+      function createIcon(name, size) {
+        var s = size || 20;
+        var body = ICON_SHAPES[name] || ICON_SHAPES.box;
+        return parseSvg(
+          '<svg xmlns="' + SVG_NS + '" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" class="icon-svg" aria-hidden="true">' +
+            body +
+          '</svg>'
+        );
+      }
+
+      /* =====================================================================
+         2. BILINGUAL COPY & FORMATTING
+         ===================================================================== */
+      var COPY = {
+        fil: {
+          today: 'Ngayon',
+          products: 'Paninda',
+          records: 'Talaan',
+          closing: 'Closing',
+          reports: 'Reports',
+          settings: 'Settings',
+          welcome: 'Welcome',
+          estProfit: 'Tinatayang kita',
+          finalProfit: 'Kita ngayong araw',
+          loss: 'Lugi',
+          sales: 'Benta',
+          puhunan: 'Puhunan',
+          expenses: 'Gastos',
+          otherExpenses: 'Iba pang gastos',
+          packs: 'packs',
+          left: 'natira',
+          soldOut: 'Ubos na',
+          quickSales: 'Mabilis na benta',
+          tapSummary: 'Tap para sa Buod ng araw',
+          addPuhunan: '+ Puhunan',
+          addExpense: '+ Gastos',
+          countLeft: 'Bilangin ang natira',
+          reopenCount: 'Buksan muli ang bilang',
+          dayClosed: 'Sarado na ang araw',
+          dayOpen: 'Bukas ang tindahan',
+          undo: 'Bawiin',
+          restore: 'Ibalik',
+          all: 'Lahat',
+          addProduct: '+ Bagong paninda',
+          addStock: '+ Stock',
+          expected: 'Tantiya',
+          actual: 'Natira',
+          spoiled: 'Nasira',
+          reviewSummary: 'Suriin ang buod',
+          confirmClose: 'Kumpirmahin at isara',
+          back: 'Bumalik',
+          loggedSales: 'Naitalang benta',
+          inferredSales: 'Dagdag mula sa bilang',
+          welcomeTitle: 'Ilang pack ang nabenta at magkano ang kinita ngayon?',
+          welcomeSub: 'Walang calculator, walang account. Para sa tindahang nagbebenta per pack.',
+          startBtn: 'Magsimula',
+          demoBtn: 'Subukan ang demo',
+          offlineNote: 'Gumagana kahit walang internet. Naka-save sa phone mo.',
+          viewReports: 'Buksan ang Ulat',
+          bestSellers: 'Pinakamabili',
+          profitTrend: 'Galaw ng kita (7 araw)',
+          exportCsv: 'I-export bilang CSV',
+          appearance: 'Hitsura',
+          language: 'Wika',
+          light: 'Light',
+          dark: 'Dark'
+        },
+        en: {
+          today: 'Today',
+          products: 'Products',
+          records: 'Records',
+          closing: 'Closing',
+          reports: 'Reports',
+          settings: 'Settings',
+          welcome: 'Welcome',
+          estProfit: 'Estimated profit',
+          finalProfit: 'Today’s profit',
+          loss: 'Loss',
+          sales: 'Sales',
+          puhunan: 'Capital (Puhunan)',
+          expenses: 'Expenses',
+          otherExpenses: 'Other expenses',
+          packs: 'packs',
+          left: 'left',
+          soldOut: 'Sold out',
+          quickSales: 'Quick sales',
+          tapSummary: 'Tap for Daily Summary',
+          addPuhunan: '+ Puhunan',
+          addExpense: '+ Expense',
+          countLeft: 'Count remaining stock',
+          reopenCount: 'Reopen closing count',
+          dayClosed: 'Day closed',
+          dayOpen: 'Shop open',
+          undo: 'Undo',
+          restore: 'Restore',
+          all: 'All',
+          addProduct: '+ New product',
+          addStock: '+ Stock',
+          expected: 'Expected',
+          actual: 'Actual left',
+          spoiled: 'Spoiled',
+          reviewSummary: 'Review summary',
+          confirmClose: 'Confirm & close day',
+          back: 'Back',
+          loggedSales: 'Logged sales',
+          inferredSales: 'Inferred from count',
+          welcomeTitle: 'How many packs sold and how much did I earn today?',
+          welcomeSub: 'No calculator, no account required. Built for pack-by-pack neighborhood shops.',
+          startBtn: 'Get started',
+          demoBtn: 'Try demo shop',
+          offlineNote: 'Works offline. Records stay on your device.',
+          viewReports: 'Open Reports',
+          bestSellers: 'Best sellers',
+          profitTrend: 'Profit trend (7 days)',
+          exportCsv: 'Export CSV',
+          appearance: 'Appearance',
+          language: 'Language',
+          light: 'Light',
+          dark: 'Dark'
+        }
+      };
+
+      function t(key) {
+        return (COPY[state.lang] && COPY[state.lang][key]) || COPY.fil[key] || key;
+      }
+
+      function formatPeso(centavos) {
+        var neg = centavos < 0;
+        var abs = Math.abs(Math.round(centavos));
+        var pesos = Math.floor(abs / 100);
+        var cents = abs % 100;
+        var formatted = pesos.toLocaleString('en-PH');
+        if (cents > 0) {
+          formatted += '.' + String(cents).padStart(2, '0');
+        }
+        return (neg ? '−₱' : '₱') + formatted;
+      }
+
+      /* =====================================================================
+         3. APPLICATION STATE (OPTION B — OVERALL PUHUNAN)
+         ===================================================================== */
+      var PACK_ASSETS = [
+        { id: 'banana', file: 'assets/pack-banana.jpg', label: 'Banana chips' },
+        { id: 'chicharon', file: 'assets/pack-chicharon.jpg', label: 'Chicharon' },
+        { id: 'polvoron', file: 'assets/pack-polvoron.jpg', label: 'Polvoron' },
+        { id: 'box', file: 'assets/pack-box.jpg', label: 'Assorted pack' }
+      ];
+
+      function createSeedData() {
+        return {
+          shopName: 'Tindahan ni Liza',
+          dateLabel: 'Dis 20, 2026',
+          products: [
+            { id: 'p-banana', name: 'Banana chips', art: 'assets/pack-banana.jpg', price: 2500, opening: 50, restocked: 0, spoiled: 0 },
+            { id: 'p-chicharon', name: 'Chicharon', art: 'assets/pack-chicharon.jpg', price: 3500, opening: 30, restocked: 0, spoiled: 0 },
+            { id: 'p-polvoron', name: 'Polvoron', art: 'assets/pack-polvoron.jpg', price: 1500, opening: 40, restocked: 0, spoiled: 0 }
+          ],
+          entries: [
+            { id: 'e-1', type: 'puhunan', label: 'Puhunan ng paninda (umaga)', amount: 74000, time: '07:15 AM', voided: false },
+            { id: 'e-2', type: 'expense', label: 'Pamasahe', amount: 6000, time: '07:40 AM', voided: false },
+            { id: 'e-3', type: 'sale', productId: 'p-banana', qty: 24, unitPrice: 2500, amount: 60000, source: 'logged', label: 'Banana chips', time: '09:30 AM', voided: false },
+            { id: 'e-4', type: 'sale', productId: 'p-chicharon', qty: 10, unitPrice: 3500, amount: 35000, source: 'logged', label: 'Chicharon', time: '11:15 AM', voided: false },
+            { id: 'e-5', type: 'sale', productId: 'p-polvoron', qty: 20, unitPrice: 1500, amount: 30000, source: 'logged', label: 'Polvoron', time: '02:05 PM', voided: false }
+          ],
+          dayClosed: false,
+          closingStep: 1,
+          closingDraft: null,
+          nextId: 20
+        };
+      }
+
+      var state = {
+        theme: 'light',
+        lang: 'fil',
+        showcaseTab: 'prototype',
+        screen: 'today',
+        viewMode: 'grid',
+        recordFilter: 'all',
+        reportRange: 7,
+        selectedBarIndex: 6,
+        iconPreviewSize: 24,
+        toast: null,
+        toastTimer: null,
+        sheet: null,
+        shop: createSeedData()
+      };
+
+      /* =====================================================================
+         4. OPTION B CALCULATION ENGINE (PURE FUNCTIONS)
+         ===================================================================== */
+      function getProductLoggedSold(productId, includeInferred) {
+        var total = 0;
+        state.shop.entries.forEach(function (entry) {
+          if (entry.voided || entry.type !== 'sale' || entry.productId !== productId) return;
+          if (!includeInferred && entry.source === 'inferred') return;
+          total += entry.qty;
+        });
+        return total;
+      }
+
+      function getProductStats(product) {
+        var available = product.opening + product.restocked - product.spoiled;
+        var loggedSold = getProductLoggedSold(product.id, false);
+        var totalSold = getProductLoggedSold(product.id, true);
+        var expectedLeft = available - loggedSold;
+        var currentLeft = Math.max(0, available - totalSold);
+        return {
+          available: available,
+          loggedSold: loggedSold,
+          totalSold: totalSold,
+          expectedLeft: expectedLeft,
+          currentLeft: currentLeft
+        };
+      }
+
+      function computeTotals() {
+        var sales = 0;
+        var loggedSales = 0;
+        var inferredSales = 0;
+        var packsSold = 0;
+        var loggedPacks = 0;
+        var inferredPacks = 0;
+        var puhunan = 0;
+        var expenses = 0;
+
+        state.shop.entries.forEach(function (entry) {
+          if (entry.voided) return;
+          if (entry.type === 'sale') {
+            sales += entry.amount;
+            packsSold += entry.qty;
+            if (entry.source === 'inferred') {
+              inferredSales += entry.amount;
+              inferredPacks += entry.qty;
+            } else {
+              loggedSales += entry.amount;
+              loggedPacks += entry.qty;
+            }
+          } else if (entry.type === 'puhunan') {
+            puhunan += entry.amount;
+          } else if (entry.type === 'expense') {
+            expenses += entry.amount;
+          }
+        });
+
+        var profit = sales - puhunan - expenses;
+        return {
+          sales: sales,
+          loggedSales: loggedSales,
+          inferredSales: inferredSales,
+          packsSold: packsSold,
+          loggedPacks: loggedPacks,
+          inferredPacks: inferredPacks,
+          puhunan: puhunan,
+          expenses: expenses,
+          profit: profit
+        };
+      }
+
+      function currentTimeLabel() {
+        var d = new Date();
+        var h = d.getHours();
+        var m = String(d.getMinutes()).padStart(2, '0');
+        var ampm = h >= 12 ? 'PM' : 'AM';
+        var h12 = h % 12 || 12;
+        return String(h12).padStart(2, '0') + ':' + m + ' ' + ampm;
+      }
+
+      /* =====================================================================
+         5. MUTATIONS & TOASTS
+         ===================================================================== */
+      function showToast(message, undoEntryId) {
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        state.toast = { message: message, undoEntryId: undoEntryId || null };
+        renderToast();
+        state.toastTimer = setTimeout(function () {
+          state.toast = null;
+          renderToast();
+        }, 4200);
+      }
+
+      function recordSale(productId, qty) {
+        var product = state.shop.products.find(function (p) { return p.id === productId; });
+        if (!product || qty <= 0) return;
+        var stats = getProductStats(product);
+        if (qty > stats.currentLeft) {
+          showToast(state.lang === 'fil' ? 'Hindi sapat ang natirang stock.' : 'Not enough remaining stock.');
+          return;
+        }
+        var entryId = 'e-' + (state.shop.nextId++);
+        var amount = product.price * qty;
+        state.shop.entries.push({
+          id: entryId,
+          type: 'sale',
+          productId: product.id,
+          qty: qty,
+          unitPrice: product.price,
+          amount: amount,
+          source: 'logged',
+          label: product.name,
+          time: currentTimeLabel(),
+          voided: false
+        });
+        showToast(
+          (state.lang === 'fil' ? 'Nabenta: ' : 'Sold: ') + '+' + qty + ' ' + product.name + ' · ' + formatPeso(amount),
+          entryId
+        );
+        renderPhone();
+      }
+
+      function toggleEntryVoid(entryId) {
+        var entry = state.shop.entries.find(function (e) { return e.id === entryId; });
+        if (!entry) return;
+        entry.voided = !entry.voided;
+        state.toast = null;
+        renderPhone();
+      }
+
+      function addLedgerItem(type, label, amountCentavos) {
+        if (!amountCentavos || amountCentavos <= 0) return;
+        var entryId = 'e-' + (state.shop.nextId++);
+        state.shop.entries.push({
+          id: entryId,
+          type: type,
+          label: label || (type === 'puhunan' ? 'Dagdag puhunan' : 'Iba pang gastos'),
+          amount: amountCentavos,
+          time: currentTimeLabel(),
+          voided: false
+        });
+        state.sheet = null;
+        showToast(
+          (type === 'puhunan' ? t('puhunan') : t('expenses')) + ': ' + formatPeso(amountCentavos),
+          entryId
+        );
+        renderPhone();
+      }
+
+      function initClosingDraft() {
+        var draft = {};
+        state.shop.products.forEach(function (p) {
+          var stats = getProductStats(p);
+          draft[p.id] = {
+            actualLeft: stats.expectedLeft,
+            spoiledDelta: 0
+          };
+        });
+        state.shop.closingDraft = draft;
+        state.shop.closingStep = 1;
+      }
+
+      function confirmClosingCount() {
+        if (!state.shop.closingDraft) return;
+        // Remove any prior inferred closing adjustments so confirming twice never duplicates sales
+        state.shop.entries = state.shop.entries.filter(function (e) {
+          return e.source !== 'inferred';
+        });
+
+        var addedCount = 0;
+        state.shop.products.forEach(function (p) {
+          var row = state.shop.closingDraft[p.id];
+          if (!row) return;
+          if (row.spoiledDelta > 0) {
+            p.spoiled += row.spoiledDelta;
+            row.spoiledDelta = 0;
+          }
+          var stats = getProductStats(p);
+          var inferred = stats.expectedLeft - row.actualLeft;
+          if (inferred > 0) {
+            addedCount += inferred;
+            state.shop.entries.push({
+              id: 'e-' + (state.shop.nextId++),
+              type: 'sale',
+              productId: p.id,
+              qty: inferred,
+              unitPrice: p.price,
+              amount: inferred * p.price,
+              source: 'inferred',
+              label: p.name + ' (bilang)',
+              time: currentTimeLabel(),
+              voided: false
+            });
+          }
+        });
+
+        state.shop.dayClosed = true;
+        state.screen = 'today';
+        showToast(
+          state.lang === 'fil'
+            ? 'Sarado na ang araw!' + (addedCount > 0 ? ' +' + addedCount + ' dagdag na pack.' : '')
+            : 'Day closed!' + (addedCount > 0 ? ' +' + addedCount + ' inferred packs.' : '')
+        );
+        renderPhone();
+      }
+
+      /* =====================================================================
+         6. PHONE SCREEN RENDERERS
+         ===================================================================== */
+      function renderHeroCard(totals, clickable) {
+        var isLoss = totals.profit < 0;
+        var label = isLoss ? t('loss') : (state.shop.dayClosed ? t('finalProfit') : t('estProfit'));
+
+        return el(clickable ? 'button' : 'div', {
+          type: clickable ? 'button' : undefined,
+          className: 'hero-ledger',
+          onClick: clickable ? function () { state.sheet = { kind: 'daily-summary' }; renderSheet(); } : undefined
+        }, [
+          el('div', { className: 'hero-ledger-top' }, [
+            el('div', null, [
+              el('div', { className: 'hero-eyebrow' + (isLoss ? ' loss' : '') }, [
+                isLoss ? createIcon('warning', 14) : createIcon('receipt', 14),
+                label
+              ]),
+              el('div', { className: 'hero-amount' + (isLoss ? ' loss' : ''), text: formatPeso(totals.profit) })
+            ]),
+            el('span', { className: 'hero-packs-pill', text: totals.packsSold + ' ' + t('packs') })
+          ]),
+          el('div', { className: 'hero-metrics' }, [
+            el('div', null, [
+              el('div', { className: 'hero-metric-label', text: t('sales') }),
+              el('div', { className: 'hero-metric-val', text: formatPeso(totals.sales) })
+            ]),
+            el('div', null, [
+              el('div', { className: 'hero-metric-label', text: t('puhunan') }),
+              el('div', { className: 'hero-metric-val', text: formatPeso(totals.puhunan) })
+            ]),
+            el('div', null, [
+              el('div', { className: 'hero-metric-label', text: t('expenses') }),
+              el('div', { className: 'hero-metric-val', text: formatPeso(totals.expenses) })
+            ])
+          ]),
+          clickable ? el('div', { className: 'hero-tap-hint' }, [
+            el('span', { text: t('tapSummary') }),
+            createIcon('arrow', 15)
+          ]) : null
+        ]);
+      }
+
+      function renderWelcomeScreen() {
+        return el('div', { className: 'stack-16', style: { padding: '18px 16px 24px' } }, [
+          el('div', { className: 'row-between' }, [
+            el('div', { className: 'row-gap-8' }, [
+              createTallyMark(26),
+              el('strong', { style: { fontSize: '1.12rem', letterSpacing: '-0.02em' }, text: 'Kwenta' })
+            ]),
+            el('div', { className: 'view-toggle' }, [
+              el('button', {
+                type: 'button',
+                className: state.lang === 'fil' ? 'active' : '',
+                style: { width: 'auto', padding: '0 10px', fontSize: '0.76rem', fontWeight: '700' },
+                text: 'FIL',
+                onClick: function () { state.lang = 'fil'; renderAll(); }
+              }),
+              el('button', {
+                type: 'button',
+                className: state.lang === 'en' ? 'active' : '',
+                style: { width: 'auto', padding: '0 10px', fontSize: '0.76rem', fontWeight: '700' },
+                text: 'EN',
+                onClick: function () { state.lang = 'en'; renderAll(); }
+              })
+            ])
+          ]),
+          el('div', { className: 'welcome-hero-wrap' }, [
+            el('img', {
+              src: 'assets/hero-storefront.jpg',
+              alt: 'Kwenta illustrated neighborhood sari-sari storefront'
+            })
+          ]),
+          el('div', { className: 'stack-12' }, [
+            el('span', { className: 'eyebrow', text: state.lang === 'fil' ? 'Araw-araw na talaan' : 'Daily pack ledger' }),
+            el('h2', {
+              style: { margin: '0', fontSize: '1.42rem', lineHeight: '1.18', letterSpacing: '-0.025em' },
+              text: t('welcomeTitle')
+            }),
+            el('p', {
+              style: { margin: '0', fontSize: '0.92rem', color: 'var(--secondary)' },
+              text: t('welcomeSub')
+            })
+          ]),
+          el('div', { className: 'stack-12' }, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn-vermilion btn-block',
+              onClick: function () { state.screen = 'today'; renderPhone(); renderJumpBar(); }
+            }, [
+              t('startBtn'),
+              createIcon('arrow', 18)
+            ]),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-surface btn-block',
+              onClick: function () {
+                state.shop = createSeedData();
+                state.screen = 'today';
+                showToast(state.lang === 'fil' ? 'Naka-load ang Tindahan ni Liza demo.' : 'Loaded Tindahan ni Liza demo.');
+                renderPhone();
+                renderJumpBar();
+              }
+            }, [
+              createIcon('sparkle', 18),
+              t('demoBtn')
+            ])
+          ]),
+          el('div', {
+            className: 'panel-box row-gap-8',
+            style: { fontSize: '0.8rem', color: 'var(--secondary)' }
+          }, [
+            createIcon('offline', 18),
+            el('span', { text: t('offlineNote') })
+          ])
+        ]);
+      }
+
+      function renderTodayScreen() {
+        var totals = computeTotals();
+        var isList = state.viewMode === 'list';
+
+        var productCards = state.shop.products.map(function (p) {
+          var stats = getProductStats(p);
+          var stockClass = stats.currentLeft === 0 ? 'empty' : (stats.currentLeft <= 6 ? 'low' : '');
+          var stockText = stats.currentLeft === 0 ? t('soldOut') : (stats.currentLeft + ' ' + t('left'));
+
+          return el('div', { className: 'product-card' + (isList ? ' list-card' : '') }, [
+            el('button', {
+              type: 'button',
+              className: 'product-card-body',
+              onClick: function () {
+                state.sheet = { kind: 'qty-sale', productId: p.id, qty: 2 };
+                renderSheet();
+              }
+            }, [
+              el('div', { className: 'pack-art-wrap' }, [
+                el('img', { src: p.art, alt: p.name, className: 'pack-art-img' })
+              ]),
+              el('div', { style: { minWidth: '0', flex: '1' } }, [
+                el('div', { className: 'pack-name', text: p.name }),
+                el('div', { className: 'pack-meta', style: { marginTop: '4px' } }, [
+                  el('span', { className: 'pack-price', text: formatPeso(p.price) }),
+                  el('span', { className: 'stock-pill ' + stockClass, text: stockText })
+                ])
+              ])
+            ]),
+            el('button', {
+              type: 'button',
+              className: 'plus-one-btn',
+              disabled: stats.currentLeft <= 0,
+              'aria-label': '+1 ' + p.name,
+              onClick: function () { recordSale(p.id, 1); }
+            }, [
+              createIcon('plus', 16),
+              '1'
+            ])
+          ]);
+        });
+
+        return el('div', { className: 'stack-16' }, [
+          renderHeroCard(totals, true),
+          el('div', { className: 'quick-actions' }, [
+            el('button', {
+              type: 'button',
+              className: 'quick-action-btn',
+              onClick: function () { state.sheet = { kind: 'add-ledger', ledgerType: 'puhunan' }; renderSheet(); }
+            }, [
+              createIcon('wallet', 18),
+              t('addPuhunan')
+            ]),
+            el('button', {
+              type: 'button',
+              className: 'quick-action-btn',
+              onClick: function () { state.sheet = { kind: 'add-ledger', ledgerType: 'expense' }; renderSheet(); }
+            }, [
+              createIcon('coins', 18),
+              t('addExpense')
+            ])
+          ]),
+          el('div', { className: 'row-between' }, [
+            el('span', { className: 'eyebrow', text: t('quickSales') }),
+            el('div', { className: 'view-toggle', role: 'group', 'aria-label': 'Layout toggle' }, [
+              el('button', {
+                type: 'button',
+                className: !isList ? 'active' : '',
+                'aria-label': 'Grid view',
+                onClick: function () { state.viewMode = 'grid'; renderPhone(); }
+              }, [createIcon('grid', 17)]),
+              el('button', {
+                type: 'button',
+                className: isList ? 'active' : '',
+                'aria-label': 'List view',
+                onClick: function () { state.viewMode = 'list'; renderPhone(); }
+              }, [createIcon('list', 17)])
+            ])
+          ]),
+          el('div', { className: 'product-grid' + (isList ? ' list-view' : '') }, productCards),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-ink btn-block',
+            onClick: function () {
+              initClosingDraft();
+              state.screen = 'closing';
+              renderPhone();
+              renderJumpBar();
+            }
+          }, [
+            createIcon('check', 18),
+            state.shop.dayClosed ? t('reopenCount') : t('countLeft')
+          ])
+        ]);
+      }
+
+      function renderProductsScreen() {
+        var cards = state.shop.products.map(function (p) {
+          var stats = getProductStats(p);
+          var ratio = stats.available > 0 ? stats.currentLeft / stats.available : 0;
+          return el('div', { className: 'card stack-12' }, [
+            el('div', { className: 'row-between' }, [
+              el('div', { className: 'row-gap-8', style: { minWidth: '0' } }, [
+                el('div', {
+                  style: {
+                    width: '48px', height: '48px', borderRadius: '8px', overflow: 'hidden',
+                    border: '1px solid var(--line)', background: 'var(--panel)', flexShrink: '0'
+                  }
+                }, [
+                  el('img', { src: p.art, alt: p.name, className: 'pack-art-img' })
+                ]),
+                el('div', { style: { minWidth: '0' } }, [
+                  el('div', { className: 'pack-name', text: p.name }),
+                  el('div', { style: { fontSize: '0.8rem', color: 'var(--secondary)' } }, [
+                    el('span', { className: 'mono', style: { color: 'var(--ink)', fontWeight: '700' }, text: formatPeso(p.price) }),
+                    ' / pack · ',
+                    el('span', { className: 'tabular', text: stats.totalSold + ' ' + (state.lang === 'fil' ? 'nabenta' : 'sold') })
+                  ])
+                ])
+              ]),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-surface btn-sm',
+                onClick: function () { state.sheet = { kind: 'restock', productId: p.id }; renderSheet(); }
+              }, [
+                createIcon('plus', 15),
+                'Stock'
+              ])
+            ]),
+            el('div', { className: 'stack-12', style: { gap: '6px' } }, [
+              el('div', { className: 'row-between', style: { fontSize: '0.78rem' } }, [
+                el('span', { style: { color: 'var(--secondary)' }, text: state.lang === 'fil' ? 'Natitirang stock' : 'Remaining stock' }),
+                el('span', { className: 'mono', style: { fontWeight: '700' }, text: stats.currentLeft + ' / ' + stats.available })
+              ]),
+              el('progress', {
+                className: 'stock-progress' + (ratio < 0.25 ? ' low' : ''),
+                max: Math.max(1, stats.available),
+                value: stats.currentLeft
+              })
+            ])
+          ]);
+        });
+
+        return el('div', { className: 'stack-16' }, [
+          el('div', { className: 'row-between' }, [
+            el('span', { className: 'eyebrow', text: state.shop.products.length + ' ' + t('products') }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-cobalt btn-sm',
+              onClick: function () { state.sheet = { kind: 'add-product', art: 'assets/pack-box.jpg' }; renderSheet(); }
+            }, [
+              createIcon('plus', 15),
+              t('addProduct').replace('+ ', '')
+            ])
+          ]),
+          el('div', { className: 'stack-12' }, cards)
+        ]);
+      }
+
+      function renderRecordsScreen() {
+        var totals = computeTotals();
+        var filters = [
+          { id: 'all', label: t('all') },
+          { id: 'sale', label: t('sales') },
+          { id: 'puhunan', label: t('puhunan') },
+          { id: 'expense', label: t('expenses') }
+        ];
+
+        var filtered = state.shop.entries.slice().reverse().filter(function (e) {
+          return state.recordFilter === 'all' || e.type === state.recordFilter;
+        });
+
+        return el('div', { className: 'stack-16' }, [
+          el('div', { className: 'card stack-12' }, [
+            el('div', { className: 'row-between' }, [
+              el('span', { className: 'eyebrow', text: state.lang === 'fil' ? 'Buod ng talaan' : 'Ledger summary' }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-soft-cobalt btn-sm',
+                onClick: function () { state.screen = 'reports'; renderPhone(); renderJumpBar(); }
+              }, [
+                createIcon('chart', 15),
+                t('viewReports')
+              ])
+            ]),
+            el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' } }, [
+              el('div', { className: 'panel-box' }, [
+                el('div', { className: 'eyebrow', text: t('sales') }),
+                el('div', { className: 'mono', style: { fontWeight: '700', marginTop: '4px' }, text: formatPeso(totals.sales) })
+              ]),
+              el('div', { className: 'panel-box' }, [
+                el('div', { className: 'eyebrow', text: t('puhunan') }),
+                el('div', { className: 'mono', style: { fontWeight: '700', marginTop: '4px' }, text: formatPeso(totals.puhunan) })
+              ]),
+              el('div', { className: 'panel-box' }, [
+                el('div', { className: 'eyebrow', text: t('expenses') }),
+                el('div', { className: 'mono', style: { fontWeight: '700', marginTop: '4px' }, text: formatPeso(totals.expenses) })
+              ])
+            ])
+          ]),
+          el('div', { className: 'filter-row' }, filters.map(function (f) {
+            return el('button', {
+              type: 'button',
+              className: 'filter-pill' + (state.recordFilter === f.id ? ' active' : ''),
+              text: f.label,
+              onClick: function () { state.recordFilter = f.id; renderPhone(); }
+            });
+          })),
+          el('div', { className: 'card', style: { padding: '4px 14px' } },
+            filtered.length === 0
+              ? [el('p', { style: { textAlign: 'center', color: 'var(--secondary)', padding: '20px 0' }, text: state.lang === 'fil' ? 'Walang tala sa filter na ito.' : 'No entries in this filter.' })]
+              : filtered.map(function (entry) {
+                  var badgeLabel = entry.type === 'sale' ? t('sales') : (entry.type === 'puhunan' ? t('puhunan') : t('expenses'));
+                  var titleText = entry.type === 'sale' ? (entry.qty + '× ' + entry.label) : entry.label;
+                  return el('div', { className: 'ledger-entry' + (entry.voided ? ' voided' : '') }, [
+                    el('div', { style: { minWidth: '0', flex: '1' } }, [
+                      el('div', { className: 'row-gap-8' }, [
+                        el('span', { className: 'entry-badge ' + entry.type, text: badgeLabel }),
+                        el('span', { style: { fontSize: '0.74rem', color: 'var(--secondary)' }, text: entry.time })
+                      ]),
+                      el('div', { className: 'entry-title', style: { fontWeight: '700', marginTop: '4px', fontSize: '0.92rem' }, text: titleText })
+                    ]),
+                    el('div', { className: 'row-gap-8' }, [
+                      el('span', {
+                        className: 'entry-amount mono',
+                        style: {
+                          fontWeight: '700',
+                          fontSize: '0.92rem',
+                          color: entry.type === 'sale' ? 'var(--ink)' : 'var(--crimson)'
+                        },
+                        text: (entry.type === 'sale' ? '+' : '−') + formatPeso(entry.amount)
+                      }),
+                      el('button', {
+                        type: 'button',
+                        className: 'btn btn-surface btn-sm',
+                        style: { minHeight: '32px', padding: '4px 9px', fontSize: '0.75rem' },
+                        text: entry.voided ? t('restore') : t('undo'),
+                        onClick: function () { toggleEntryVoid(entry.id); }
+                      })
+                    ])
+                  ]);
+                })
+          )
+        ]);
+      }
+
+      function renderClosingScreen() {
+        if (!state.shop.closingDraft) initClosingDraft();
+        var draft = state.shop.closingDraft;
+        var hasDiscrepancy = false;
+        var discrepancies = [];
+        var previewInferredPacks = 0;
+        var previewInferredSales = 0;
+
+        state.shop.products.forEach(function (p) {
+          var row = draft[p.id] || { actualLeft: 0, spoiledDelta: 0 };
+          var stats = getProductStats(p);
+          var expected = stats.expectedLeft - row.spoiledDelta;
+          if (row.actualLeft > expected) {
+            hasDiscrepancy = true;
+            discrepancies.push(p.name + ' (+' + (row.actualLeft - expected) + ')');
+          } else {
+            var inf = expected - row.actualLeft;
+            previewInferredPacks += inf;
+            previewInferredSales += inf * p.price;
+          }
+        });
+
+        if (state.shop.closingStep === 1) {
+          var rows = state.shop.products.map(function (p) {
+            var row = draft[p.id];
+            var stats = getProductStats(p);
+            var expected = stats.expectedLeft - row.spoiledDelta;
+            var diff = expected - row.actualLeft;
+            var isOver = row.actualLeft > expected;
+
+            return el('div', {
+              className: 'card stack-12',
+              style: isOver ? { borderColor: 'var(--crimson)' } : undefined
+            }, [
+              el('div', { className: 'row-between' }, [
+                el('div', { className: 'row-gap-8' }, [
+                  el('img', {
+                    src: p.art,
+                    alt: p.name,
+                    style: { width: '38px', height: '38px', borderRadius: '6px', objectFit: 'cover', border: '1px solid var(--line)' }
+                  }),
+                  el('div', null, [
+                    el('div', { className: 'pack-name', text: p.name }),
+                    el('div', { style: { fontSize: '0.78rem', color: 'var(--secondary)' } }, [
+                      t('expected') + ': ',
+                      el('strong', { className: 'mono', style: { color: 'var(--ink)' }, text: String(expected) })
+                    ])
+                  ])
+                ]),
+                el('div', { className: 'stepper' }, [
+                  el('button', {
+                    type: 'button',
+                    'aria-label': 'Decrease ' + p.name,
+                    onClick: function () {
+                      row.actualLeft = Math.max(0, row.actualLeft - 1);
+                      renderPhone();
+                    }
+                  }, [createIcon('minus', 16)]),
+                  el('input', {
+                    type: 'number',
+                    min: '0',
+                    value: String(row.actualLeft),
+                    'aria-label': t('actual') + ' ' + p.name,
+                    onChange: function (ev) {
+                      var v = parseInt(ev.target.value, 10);
+                      row.actualLeft = isNaN(v) || v < 0 ? 0 : v;
+                      renderPhone();
+                    }
+                  }),
+                  el('button', {
+                    type: 'button',
+                    'aria-label': 'Increase ' + p.name,
+                    onClick: function () {
+                      row.actualLeft += 1;
+                      renderPhone();
+                    }
+                  }, [createIcon('plus', 16)])
+                ])
+              ]),
+              el('div', { className: 'row-between', style: { fontSize: '0.78rem' } }, [
+                isOver
+                  ? el('span', { style: { color: 'var(--crimson)', fontWeight: '700' }, text: '+' + (row.actualLeft - expected) + (state.lang === 'fil' ? ' sobra sa tantiya' : ' over expected') })
+                  : el('span', { style: { color: 'var(--secondary)' }, text: diff > 0 ? ('+' + diff + (state.lang === 'fil' ? ' dagdag na benta' : ' inferred sold')) : (state.lang === 'fil' ? 'Tugma sa tantiya' : 'Matches expected') }),
+                el('button', {
+                  type: 'button',
+                  style: { fontSize: '0.75rem', fontWeight: '700', color: 'var(--cobalt)' },
+                  text: t('spoiled') + ': ' + row.spoiledDelta + ' (+1)',
+                  onClick: function () {
+                    row.spoiledDelta = (row.spoiledDelta + 1) % 6;
+                    renderPhone();
+                  }
+                })
+              ])
+            ]);
+          });
+
+          return el('div', { className: 'stack-16' }, [
+            el('div', { className: 'row-between' }, [
+              el('span', { className: 'eyebrow', text: state.lang === 'fil' ? 'Hakbang 1 / 2 · Bilangin ang natira' : 'Step 1 / 2 · Count remaining' }),
+              el('button', {
+                type: 'button',
+                style: { fontSize: '0.8rem', fontWeight: '700', color: 'var(--cobalt)' },
+                text: t('back'),
+                onClick: function () { state.screen = 'today'; renderPhone(); renderJumpBar(); }
+              })
+            ]),
+            hasDiscrepancy
+              ? el('div', { className: 'alert-banner danger' }, [
+                  createIcon('warning', 20),
+                  el('div', null, [
+                    el('strong', { text: state.lang === 'fil' ? 'Mas marami ang natira kaysa tantiya: ' : 'Actual exceeds expected: ' }),
+                    discrepancies.join(', '),
+                    el('div', { style: { marginTop: '3px', fontSize: '0.78rem' }, text: state.lang === 'fil' ? 'Suriin ang restock o bilang. Hindi maaaring magpatuloy hangga’t hindi tugma.' : 'Check restocks or your count. Review is disabled until resolved.' })
+                  ])
+                ])
+              : el('div', { className: 'alert-banner info' }, [
+                  createIcon('receipt', 18),
+                  el('span', {
+                    text: state.lang === 'fil'
+                      ? 'Ang kulang na pack mula sa tantiya ay ituturing na nabenta sa regular na presyo.'
+                      : 'Unaccounted packs below expected are inferred as sold at regular price.'
+                  })
+                ]),
+            el('div', { className: 'stack-12' }, rows),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-vermilion btn-block',
+              disabled: hasDiscrepancy,
+              onClick: function () { state.shop.closingStep = 2; renderPhone(); }
+            }, [
+              t('reviewSummary'),
+              createIcon('arrow', 18)
+            ])
+          ]);
+        }
+
+        /* Step 2 / 2 — Perforated Receipt Review */
+        var totals = computeTotals();
+        var projectedSales = totals.loggedSales + previewInferredSales;
+        var projectedPacks = totals.loggedPacks + previewInferredPacks;
+        var projectedProfit = projectedSales - totals.puhunan - totals.expenses;
+
+        return el('div', { className: 'stack-16' }, [
+          el('div', { className: 'row-between' }, [
+            el('span', { className: 'eyebrow', text: state.lang === 'fil' ? 'Hakbang 2 / 2 · Suriin ang buod' : 'Step 2 / 2 · Review summary' }),
+            el('button', {
+              type: 'button',
+              style: { fontSize: '0.8rem', fontWeight: '700', color: 'var(--cobalt)' },
+              text: t('back'),
+              onClick: function () { state.shop.closingStep = 1; renderPhone(); }
+            })
+          ]),
+          el('div', { className: 'receipt-perforated' }, [
+            el('div', { style: { textAlign: 'center', marginBottom: '12px' } }, [
+              el('div', { className: 'eyebrow', text: state.lang === 'fil' ? 'Buod ng pagsasara' : 'Closing receipt' }),
+              el('div', { style: { fontWeight: '800', fontSize: '1.05rem', marginTop: '2px' }, text: state.shop.shopName }),
+              el('div', { style: { fontSize: '0.76rem', color: 'var(--secondary)' }, text: state.shop.dateLabel })
+            ]),
+            el('hr', { className: 'receipt-divider' }),
+            el('div', { className: 'receipt-row' }, [
+              el('span', { text: t('loggedSales') + ' (' + totals.loggedPacks + ' ' + t('packs') + ')' }),
+              el('span', { className: 'mono', text: formatPeso(totals.loggedSales) })
+            ]),
+            el('div', { className: 'receipt-row' }, [
+              el('span', { style: { color: 'var(--cobalt)', fontWeight: '600' }, text: t('inferredSales') + ' (+' + previewInferredPacks + ' ' + t('packs') + ')' }),
+              el('span', { className: 'mono', style: { color: 'var(--cobalt)', fontWeight: '700' }, text: '+' + formatPeso(previewInferredSales) })
+            ]),
+            el('hr', { className: 'receipt-divider' }),
+            el('div', { className: 'receipt-row' }, [
+              el('strong', { text: t('sales') + ' (' + projectedPacks + ' ' + t('packs') + ')' }),
+              el('strong', { className: 'mono', text: formatPeso(projectedSales) })
+            ]),
+            el('div', { className: 'receipt-row' }, [
+              el('span', { style: { color: 'var(--secondary)' }, text: '− ' + t('puhunan') }),
+              el('span', { className: 'mono', text: '−' + formatPeso(totals.puhunan) })
+            ]),
+            el('div', { className: 'receipt-row' }, [
+              el('span', { style: { color: 'var(--secondary)' }, text: '− ' + t('otherExpenses') }),
+              el('span', { className: 'mono', text: '−' + formatPeso(totals.expenses) })
+            ]),
+            el('hr', { className: 'receipt-divider' }),
+            el('div', { className: 'receipt-row total' }, [
+              el('span', { style: { color: projectedProfit < 0 ? 'var(--crimson)' : 'var(--ink)' }, text: projectedProfit < 0 ? t('loss') : t('finalProfit') }),
+              el('span', { className: 'mono', style: { color: projectedProfit < 0 ? 'var(--crimson)' : 'var(--ink)' }, text: formatPeso(projectedProfit) })
+            ])
+          ]),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-vermilion btn-block',
+            onClick: confirmClosingCount
+          }, [
+            createIcon('check', 18),
+            t('confirmClose')
+          ])
+        ]);
+      }
+
+      function renderReportsScreen() {
+        var totals = computeTotals();
+        var days = [
+          { label: 'Lun', sales: 98000, puhunan: 62000, expenses: 5000 },
+          { label: 'Mar', sales: 112000, puhunan: 70000, expenses: 6000 },
+          { label: 'Miy', sales: 89000, puhunan: 58000, expenses: 4000 },
+          { label: 'Huw', sales: 134000, puhunan: 76000, expenses: 7000 },
+          { label: 'Biy', sales: 148000, puhunan: 82000, expenses: 8000 },
+          { label: 'Sab', sales: 119000, puhunan: 68000, expenses: 6000 },
+          { label: state.lang === 'fil' ? 'Ngy' : 'Tod', sales: totals.sales, puhunan: totals.puhunan, expenses: totals.expenses }
+        ];
+        days.forEach(function (d) { d.profit = d.sales - d.puhunan - d.expenses; });
+        var maxProfit = Math.max(10000, Math.max.apply(null, days.map(function (d) { return Math.max(0, d.profit); })));
+        var selected = days[state.selectedBarIndex] || days[6];
+
+        /* Build interactive SVG bar chart safely with SVG DOM */
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 320 156');
+        svg.setAttribute('class', 'chart-svg');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', t('profitTrend'));
+
+        // Baseline
+        var base = document.createElementNS(SVG_NS, 'line');
+        base.setAttribute('x1', '8');
+        base.setAttribute('x2', '312');
+        base.setAttribute('y1', '128');
+        base.setAttribute('y2', '128');
+        base.setAttribute('stroke', 'var(--line)');
+        base.setAttribute('stroke-width', '1');
+        svg.appendChild(base);
+
+        days.forEach(function (d, i) {
+          var isSelected = i === state.selectedBarIndex;
+          var barH = Math.max(10, Math.round((Math.max(0, d.profit) / maxProfit) * 96));
+          var x = 16 + i * 43;
+          var y = 128 - barH;
+
+          var g = document.createElementNS(SVG_NS, 'g');
+          g.style.cursor = 'pointer';
+          g.addEventListener('click', function () {
+            state.selectedBarIndex = i;
+            renderPhone();
+          });
+
+          var rect = document.createElementNS(SVG_NS, 'rect');
+          rect.setAttribute('x', String(x));
+          rect.setAttribute('y', String(y));
+          rect.setAttribute('width', '28');
+          rect.setAttribute('height', String(barH));
+          rect.setAttribute('rx', '5');
+          rect.setAttribute('fill', isSelected ? (i === 6 ? 'var(--vermilion)' : 'var(--cobalt)') : 'var(--panel)');
+          rect.setAttribute('stroke', isSelected ? 'none' : 'var(--line)');
+          rect.setAttribute('stroke-width', '1');
+          g.appendChild(rect);
+
+          var valTxt = document.createElementNS(SVG_NS, 'text');
+          valTxt.setAttribute('x', String(x + 14));
+          valTxt.setAttribute('y', String(y - 6));
+          valTxt.setAttribute('text-anchor', 'middle');
+          valTxt.setAttribute('font-size', '9.5');
+          valTxt.setAttribute('font-family', 'var(--font-mono)');
+          valTxt.setAttribute('font-weight', isSelected ? '700' : '500');
+          valTxt.setAttribute('fill', isSelected ? 'var(--ink)' : 'var(--secondary)');
+          valTxt.textContent = '₱' + Math.round(d.profit / 100);
+          g.appendChild(valTxt);
+
+          var dayTxt = document.createElementNS(SVG_NS, 'text');
+          dayTxt.setAttribute('x', String(x + 14));
+          dayTxt.setAttribute('y', '146');
+          dayTxt.setAttribute('text-anchor', 'middle');
+          dayTxt.setAttribute('font-size', '10.5');
+          dayTxt.setAttribute('font-weight', isSelected ? '700' : '500');
+          dayTxt.setAttribute('fill', isSelected ? 'var(--cobalt)' : 'var(--secondary)');
+          dayTxt.textContent = d.label;
+          g.appendChild(dayTxt);
+
+          svg.appendChild(g);
+        });
+
+        /* Best sellers ranked by quantity */
+        var ranked = state.shop.products.map(function (p) {
+          var s = getProductStats(p);
+          return { product: p, sold: s.totalSold, revenue: s.totalSold * p.price };
+        }).sort(function (a, b) { return b.sold - a.sold; });
+        var maxSold = Math.max(1, ranked[0] ? ranked[0].sold : 1);
+
+        return el('div', { className: 'stack-16' }, [
+          el('div', { className: 'filter-row' }, [1, 7, 30].map(function (r) {
+            return el('button', {
+              type: 'button',
+              className: 'filter-pill' + (state.reportRange === r ? ' active' : ''),
+              text: r + (state.lang === 'fil' ? ' Araw' : (r === 1 ? ' Day' : ' Days')),
+              onClick: function () { state.reportRange = r; renderPhone(); }
+            });
+          })),
+          el('div', { className: 'card stack-12' }, [
+            el('div', { className: 'row-between' }, [
+              el('span', { className: 'eyebrow', text: t('profitTrend') }),
+              el('span', { className: 'mono', style: { fontSize: '0.82rem', fontWeight: '700', color: 'var(--cobalt)' }, text: selected.label + ': ' + formatPeso(selected.profit) })
+            ]),
+            el('div', { className: 'chart-wrap' }, [svg]),
+            el('div', { className: 'panel-box', style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '0.78rem' } }, [
+              el('div', null, [
+                el('div', { style: { color: 'var(--secondary)' }, text: t('sales') }),
+                el('div', { className: 'mono', style: { fontWeight: '700' }, text: formatPeso(selected.sales) })
+              ]),
+              el('div', null, [
+                el('div', { style: { color: 'var(--secondary)' }, text: t('puhunan') }),
+                el('div', { className: 'mono', style: { fontWeight: '700' }, text: formatPeso(selected.puhunan) })
+              ]),
+              el('div', null, [
+                el('div', { style: { color: 'var(--secondary)' }, text: t('expenses') }),
+                el('div', { className: 'mono', style: { fontWeight: '700' }, text: formatPeso(selected.expenses) })
+              ])
+            ])
+          ]),
+          el('div', { className: 'card stack-12' }, [
+            el('span', { className: 'eyebrow', text: t('bestSellers') }),
+            el('div', { className: 'stack-12' }, ranked.map(function (item) {
+              return el('div', { className: 'stack-12', style: { gap: '5px' } }, [
+                el('div', { className: 'row-between', style: { fontSize: '0.86rem' } }, [
+                  el('span', { style: { fontWeight: '700' }, text: item.product.name }),
+                  el('span', { className: 'mono', style: { fontSize: '0.8rem' }, text: item.sold + ' ' + t('packs') + ' · ' + formatPeso(item.revenue) })
+                ]),
+                el('progress', { className: 'stock-progress', max: maxSold, value: item.sold })
+              ]);
+            }))
+          ]),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-surface btn-block',
+            onClick: function () {
+              showToast(state.lang === 'fil' ? 'Handa na ang CSV para sa spreadsheet.' : 'CSV report ready for spreadsheets.');
+            }
+          }, [
+            createIcon('export', 18),
+            t('exportCsv')
+          ])
+        ]);
+      }
+
+      function renderSettingsScreen() {
+        return el('div', { className: 'stack-16' }, [
+          el('div', { className: 'card stack-12' }, [
+            el('span', { className: 'eyebrow', text: state.lang === 'fil' ? 'Pangalan ng tindahan' : 'Shop name' }),
+            el('div', { className: 'row-gap-8' }, [
+              el('input', {
+                type: 'text',
+                className: 'text-input',
+                value: state.shop.shopName,
+                'aria-label': 'Shop name',
+                onChange: function (ev) {
+                  var v = ev.target.value.trim();
+                  if (v) {
+                    state.shop.shopName = v;
+                    renderPhone();
+                  }
+                }
+              })
+            ])
+          ]),
+          el('div', { className: 'card stack-12' }, [
+            el('div', { className: 'row-between' }, [
+              el('span', { style: { fontWeight: '700' }, text: t('appearance') }),
+              el('div', { className: 'view-toggle' }, [
+                el('button', {
+                  type: 'button',
+                  className: state.theme === 'light' ? 'active' : '',
+                  style: { width: 'auto', padding: '0 10px', gap: '5px', fontSize: '0.78rem', fontWeight: '700' },
+                  onClick: function () { setTheme('light'); }
+                }, [createIcon('sun', 15), t('light')]),
+                el('button', {
+                  type: 'button',
+                  className: state.theme === 'dark' ? 'active' : '',
+                  style: { width: 'auto', padding: '0 10px', gap: '5px', fontSize: '0.78rem', fontWeight: '700' },
+                  onClick: function () { setTheme('dark'); }
+                }, [createIcon('moon', 15), t('dark')])
+              ])
+            ]),
+            el('div', { className: 'row-between', style: { paddingTop: '10px', borderTop: '1px solid var(--line)' } }, [
+              el('span', { style: { fontWeight: '700' }, text: t('language') }),
+              el('div', { className: 'view-toggle' }, [
+                el('button', {
+                  type: 'button',
+                  className: state.lang === 'fil' ? 'active' : '',
+                  style: { width: 'auto', padding: '0 10px', fontSize: '0.78rem', fontWeight: '700' },
+                  text: 'Filipino',
+                  onClick: function () { state.lang = 'fil'; renderAll(); }
+                }),
+                el('button', {
+                  type: 'button',
+                  className: state.lang === 'en' ? 'active' : '',
+                  style: { width: 'auto', padding: '0 10px', fontSize: '0.78rem', fontWeight: '700' },
+                  text: 'English',
+                  onClick: function () { state.lang = 'en'; renderAll(); }
+                })
+              ])
+            ])
+          ]),
+          el('div', { className: 'card stack-12' }, [
+            el('span', { className: 'eyebrow', text: 'Option B · Overall Puhunan' }),
+            el('div', { className: 'mono', style: { fontSize: '0.88rem', fontWeight: '700', color: 'var(--cobalt)' }, text: 'Kita = Benta − Puhunan − Iba pang gastos' }),
+            el('p', {
+              style: { margin: '0', fontSize: '0.82rem', color: 'var(--secondary)' },
+              text: state.lang === 'fil'
+                ? 'Hindi na kailangang mag-compute ng puhunan kada pack. Itala lang ang kabuuang puhunan at iba pang gastos ng araw.'
+                : 'No per-pack cost bookkeeping required. Record total stock capital (puhunan) and daily expenses directly.'
+            })
+          ]),
+          el('div', { className: 'card stack-12' }, [
+            el('span', { className: 'eyebrow', text: 'Backup & Restore' }),
+            el('div', { className: 'quick-actions' }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn-surface btn-sm',
+                onClick: function () { showToast(state.lang === 'fil' ? 'Nagawa ang .kwenta backup file.' : 'Created .kwenta backup copy.'); }
+              }, [createIcon('backup', 16), 'Backup']),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-surface btn-sm',
+                onClick: function () { showToast(state.lang === 'fil' ? 'Piliin ang .kwenta file para i-restore.' : 'Select a .kwenta file to inspect & restore.'); }
+              }, [createIcon('restore', 16), 'Restore'])
+            ])
+          ])
+        ]);
+      }
+
+      /* =====================================================================
+         7. IN-PHONE SHEETS & TOASTS
+         ===================================================================== */
+      function renderToast() {
+        var host = document.getElementById('phoneToastHost');
+        host.replaceChildren();
+        if (!state.toast) return;
+        var hasNav = ['today', 'products', 'records'].indexOf(state.screen) !== -1;
+        host.appendChild(
+          el('div', { className: 'phone-toast' + (hasNav ? '' : ' no-nav'), role: 'status' }, [
+            el('span', { text: state.toast.message }),
+            state.toast.undoEntryId
+              ? el('button', {
+                  type: 'button',
+                  className: 'toast-undo-btn',
+                  onClick: function () { toggleEntryVoid(state.toast.undoEntryId); }
+                }, [createIcon('undo', 14), t('undo')])
+              : null
+          ])
+        );
+      }
+
+      function renderSheet() {
+        var host = document.getElementById('phoneSheetHost');
+        host.replaceChildren();
+        if (!state.sheet) return;
+
+        var content = null;
+        if (state.sheet.kind === 'daily-summary') {
+          var totals = computeTotals();
+          content = el('div', { className: 'stack-16' }, [
+            el('div', { className: 'row-between' }, [
+              el('span', { className: 'eyebrow', text: state.lang === 'fil' ? 'Buod ng araw' : 'Daily summary' }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-surface btn-sm',
+                text: state.lang === 'fil' ? 'Isara' : 'Close',
+                onClick: function () { state.sheet = null; renderSheet(); }
+              })
+            ]),
+            el('div', { className: 'receipt-perforated' }, [
+              el('div', { style: { textAlign: 'center', marginBottom: '10px' } }, [
+                el('strong', { text: state.shop.shopName }),
+                el('div', { style: { fontSize: '0.76rem', color: 'var(--secondary)' }, text: state.shop.dateLabel + ' · ' + (state.shop.dayClosed ? t('dayClosed') : t('dayOpen')) })
+              ]),
+              el('hr', { className: 'receipt-divider' }),
+              el('div', { className: 'receipt-row' }, [
+                el('span', { text: t('sales') + ' (' + totals.packsSold + ' ' + t('packs') + ')' }),
+                el('strong', { className: 'mono', text: formatPeso(totals.sales) })
+              ]),
+              el('div', { className: 'receipt-row' }, [
+                el('span', { style: { color: 'var(--secondary)' }, text: '− ' + t('puhunan') }),
+                el('span', { className: 'mono', text: '−' + formatPeso(totals.puhunan) })
+              ]),
+              el('div', { className: 'receipt-row' }, [
+                el('span', { style: { color: 'var(--secondary)' }, text: '− ' + t('otherExpenses') }),
+                el('span', { className: 'mono', text: '−' + formatPeso(totals.expenses) })
+              ]),
+              el('hr', { className: 'receipt-divider' }),
+              el('div', { className: 'receipt-row total' }, [
+                el('span', { style: { color: totals.profit < 0 ? 'var(--crimson)' : 'var(--ink)' }, text: totals.profit < 0 ? t('loss') : t('estProfit') }),
+                el('span', { className: 'mono', style: { color: totals.profit < 0 ? 'var(--crimson)' : 'var(--ink)' }, text: formatPeso(totals.profit) })
+              ])
+            ])
+          ]);
+        } else if (state.sheet.kind === 'qty-sale') {
+          var product = state.shop.products.find(function (p) { return p.id === state.sheet.productId; });
+          if (product) {
+            var stats = getProductStats(product);
+            var q = Math.min(Math.max(1, state.sheet.qty), Math.max(1, stats.currentLeft));
+            state.sheet.qty = q;
+            content = el('div', { className: 'stack-16' }, [
+              el('div', { className: 'row-between' }, [
+                el('div', { className: 'row-gap-8' }, [
+                  el('img', { src: product.art, alt: product.name, style: { width: '40px', height: '40px', borderRadius: '8px', objectFit: 'cover', border: '1px solid var(--line)' } }),
+                  el('div', null, [
+                    el('div', { style: { fontWeight: '800' }, text: product.name }),
+                    el('div', { style: { fontSize: '0.78rem', color: 'var(--secondary)' }, text: formatPeso(product.price) + ' · ' + stats.currentLeft + ' ' + t('left') })
+                  ])
+                ]),
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-surface btn-sm',
+                  text: '✕',
+                  onClick: function () { state.sheet = null; renderSheet(); }
+                })
+              ]),
+              el('div', { className: 'row-between' }, [
+                el('div', { className: 'stepper' }, [
+                  el('button', {
+                    type: 'button',
+                    onClick: function () { state.sheet.qty = Math.max(1, state.sheet.qty - 1); renderSheet(); }
+                  }, [createIcon('minus', 16)]),
+                  el('input', {
+                    type: 'number',
+                    min: '1',
+                    max: String(stats.currentLeft),
+                    value: String(q),
+                    onChange: function (ev) {
+                      var v = parseInt(ev.target.value, 10);
+                      state.sheet.qty = isNaN(v) ? 1 : Math.min(stats.currentLeft, Math.max(1, v));
+                      renderSheet();
+                    }
+                  }),
+                  el('button', {
+                    type: 'button',
+                    onClick: function () { state.sheet.qty = Math.min(stats.currentLeft, state.sheet.qty + 1); renderSheet(); }
+                  }, [createIcon('plus', 16)])
+                ]),
+                el('div', { style: { textAlign: 'right' } }, [
+                  el('div', { className: 'eyebrow', text: 'Total' }),
+                  el('div', { className: 'mono', style: { fontSize: '1.25rem', fontWeight: '800' }, text: formatPeso(product.price * q) })
+                ])
+              ]),
+              el('div', { className: 'row-gap-8' }, [2, 5, 10].map(function (preset) {
+                return el('button', {
+                  type: 'button',
+                  className: 'btn btn-surface btn-sm',
+                  style: { flex: '1' },
+                  disabled: stats.currentLeft < preset,
+                  text: '+' + preset,
+                  onClick: function () { state.sheet.qty = preset; renderSheet(); }
+                });
+              })),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-vermilion btn-block',
+                disabled: stats.currentLeft <= 0,
+                text: (state.lang === 'fil' ? 'Itala ang ' : 'Record ') + q + ' ' + t('packs') + ' · ' + formatPeso(product.price * q),
+                onClick: function () {
+                  var pid = product.id;
+                  var qtyToSell = state.sheet.qty;
+                  state.sheet = null;
+                  recordSale(pid, qtyToSell);
+                }
+              })
+            ]);
+          }
+        } else if (state.sheet.kind === 'add-ledger') {
+          var isPuhunan = state.sheet.ledgerType === 'puhunan';
+          var noteInput = el('input', {
+            type: 'text',
+            className: 'text-input',
+            placeholder: isPuhunan ? 'Hal. Dagdag stock sa palengke' : 'Hal. Pamasahe, supot, yelo'
+          });
+          var amtInput = el('input', {
+            type: 'number',
+            min: '1',
+            className: 'text-input mono',
+            placeholder: '100'
+          });
+          content = el('div', { className: 'stack-16' }, [
+            el('div', { className: 'row-between' }, [
+              el('strong', { text: isPuhunan ? t('addPuhunan') : t('addExpense') }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-surface btn-sm',
+                text: '✕',
+                onClick: function () { state.sheet = null; renderSheet(); }
+              })
+            ]),
+            el('div', { className: 'field' }, [
+              el('label', { text: state.lang === 'fil' ? 'Halaga (₱)' : 'Amount (₱)' }),
+              amtInput
+            ]),
+            el('div', { className: 'field' }, [
+              el('label', { text: state.lang === 'fil' ? 'Para saan' : 'Note' }),
+              noteInput
+            ]),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-ink btn-block',
+              text: state.lang === 'fil' ? 'I-save sa talaan' : 'Save entry',
+              onClick: function () {
+                var pesos = parseFloat(amtInput.value);
+                if (!isNaN(pesos) && pesos > 0) {
+                  addLedgerItem(state.sheet.ledgerType, noteInput.value.trim(), Math.round(pesos * 100));
+                }
+              }
+            })
+          ]);
+        } else if (state.sheet.kind === 'restock') {
+          var rp = state.shop.products.find(function (p) { return p.id === state.sheet.productId; });
+          if (rp) {
+            var qtyIn = el('input', { type: 'number', min: '1', value: '10', className: 'text-input mono' });
+            var puhIn = el('input', { type: 'number', min: '0', placeholder: '0 (opsyonal)', className: 'text-input mono' });
+            content = el('div', { className: 'stack-16' }, [
+              el('div', { className: 'row-between' }, [
+                el('strong', { text: '+ Stock · ' + rp.name }),
+                el('button', { type: 'button', className: 'btn btn-surface btn-sm', text: '✕', onClick: function () { state.sheet = null; renderSheet(); } })
+              ]),
+              el('div', { className: 'field' }, [
+                el('label', { text: state.lang === 'fil' ? 'Dagdag na pack' : 'Packs to add' }),
+                qtyIn
+              ]),
+              el('div', { className: 'field' }, [
+                el('label', { text: state.lang === 'fil' ? 'Puhunan para dito (₱, opsyonal)' : 'Puhunan spent (₱, optional)' }),
+                puhIn
+              ]),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-cobalt btn-block',
+                text: state.lang === 'fil' ? 'Idagdag ang stock' : 'Add stock',
+                onClick: function () {
+                  var addQ = parseInt(qtyIn.value, 10);
+                  if (!isNaN(addQ) && addQ > 0) {
+                    rp.restocked += addQ;
+                    var puhPesos = parseFloat(puhIn.value);
+                    if (!isNaN(puhPesos) && puhPesos > 0) {
+                      state.shop.entries.push({
+                        id: 'e-' + (state.shop.nextId++),
+                        type: 'puhunan',
+                        label: 'Restock: ' + rp.name + ' (+' + addQ + ')',
+                        amount: Math.round(puhPesos * 100),
+                        time: currentTimeLabel(),
+                        voided: false
+                      });
+                    }
+                    state.sheet = null;
+                    showToast('+' + addQ + ' ' + rp.name);
+                    renderPhone();
+                  }
+                }
+              })
+            ]);
+          }
+        } else if (state.sheet.kind === 'add-product') {
+          var nameIn = el('input', { type: 'text', className: 'text-input', placeholder: 'Hal. Peanut brittle' });
+          var priceIn = el('input', { type: 'number', min: '1', className: 'text-input mono', placeholder: '20' });
+          var openIn = el('input', { type: 'number', min: '1', className: 'text-input mono', value: '20' });
+          var selectedArt = state.sheet.art || 'assets/pack-box.jpg';
+          content = el('div', { className: 'stack-16' }, [
+            el('div', { className: 'row-between' }, [
+              el('strong', { text: t('addProduct') }),
+              el('button', { type: 'button', className: 'btn btn-surface btn-sm', text: '✕', onClick: function () { state.sheet = null; renderSheet(); } })
+            ]),
+            el('div', { className: 'field' }, [
+              el('label', { text: state.lang === 'fil' ? 'Larawan ng pack' : 'Pack illustration' }),
+              el('div', { className: 'art-picker' }, PACK_ASSETS.map(function (a) {
+                return el('button', {
+                  type: 'button',
+                  className: 'art-option' + (selectedArt === a.file ? ' selected' : ''),
+                  'aria-label': a.label,
+                  onClick: function () { state.sheet.art = a.file; renderSheet(); }
+                }, [el('img', { src: a.file, alt: a.label })]);
+              }))
+            ]),
+            el('div', { className: 'field' }, [
+              el('label', { text: state.lang === 'fil' ? 'Pangalan ng paninda' : 'Product name' }),
+              nameIn
+            ]),
+            el('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' } }, [
+              el('div', { className: 'field' }, [
+                el('label', { text: state.lang === 'fil' ? 'Presyo (₱)' : 'Price (₱)' }),
+                priceIn
+              ]),
+              el('div', { className: 'field' }, [
+                el('label', { text: state.lang === 'fil' ? 'Unang stock' : 'Opening qty' }),
+                openIn
+              ])
+            ]),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-vermilion btn-block',
+              text: state.lang === 'fil' ? 'Idagdag sa paninda' : 'Save product',
+              onClick: function () {
+                var nm = nameIn.value.trim();
+                var pr = parseFloat(priceIn.value);
+                var op = parseInt(openIn.value, 10);
+                if (nm && !isNaN(pr) && pr > 0 && !isNaN(op) && op > 0) {
+                  state.shop.products.push({
+                    id: 'p-' + (state.shop.nextId++),
+                    name: nm,
+                    art: state.sheet.art || 'assets/pack-box.jpg',
+                    price: Math.round(pr * 100),
+                    opening: op,
+                    restocked: 0,
+                    spoiled: 0
+                  });
+                  state.sheet = null;
+                  showToast((state.lang === 'fil' ? 'Naidagdag: ' : 'Added: ') + nm);
+                  renderPhone();
+                }
+              }
+            })
+          ]);
+        }
+
+        if (!content) return;
+        host.appendChild(
+          el('div', {
+            className: 'sheet-backdrop',
+            onClick: function (ev) {
+              if (ev.target === ev.currentTarget) {
+                state.sheet = null;
+                renderSheet();
+              }
+            }
+          }, [
+            el('div', { className: 'sheet-panel', role: 'dialog', 'aria-modal': 'true' }, [content])
+          ])
+        );
+      }
+
+      /* =====================================================================
+         8. PHONE SHELL RENDERER
+         ===================================================================== */
+      function renderPhone() {
+        var topbar = document.getElementById('phoneTopbar');
+        var scroll = document.getElementById('phoneScroll');
+        var nav = document.getElementById('phoneNav');
+
+        var isWelcome = state.screen === 'welcome';
+        var showNav = ['today', 'products', 'records'].indexOf(state.screen) !== -1;
+
+        topbar.style.display = isWelcome ? 'none' : 'flex';
+        nav.style.display = showNav ? 'grid' : 'none';
+        scroll.className = 'phone-scroll' + (isWelcome ? ' no-pad' : '');
+
+        if (!isWelcome) {
+          var subLabel = state.screen === 'today'
+            ? (state.shop.dateLabel + ' · ' + (state.shop.dayClosed ? t('dayClosed') : t('dayOpen')))
+            : state.shop.shopName;
+          var titleMap = {
+            today: state.shop.shopName,
+            products: t('products'),
+            records: t('records'),
+            closing: t('closing'),
+            reports: t('reports'),
+            settings: t('settings')
+          };
+
+          topbar.replaceChildren(
+            el('div', { className: 'phone-topbar-left' }, [
+              el('div', { className: 'phone-shop-name', text: titleMap[state.screen] || state.shop.shopName }),
+              el('div', { className: 'phone-date-line' }, [
+                createIcon('offline', 13),
+                el('span', { text: subLabel })
+              ])
+            ]),
+            el('div', { className: 'row-gap-8' }, [
+              state.screen === 'settings' || state.screen === 'reports'
+                ? el('button', {
+                    type: 'button',
+                    className: 'btn btn-surface btn-sm',
+                    text: t('today'),
+                    onClick: function () { state.screen = 'today'; renderPhone(); renderJumpBar(); }
+                  })
+                : null,
+              el('button', {
+                type: 'button',
+                className: 'icon-btn' + (state.screen === 'settings' ? ' active' : ''),
+                'aria-label': t('settings'),
+                onClick: function () {
+                  state.screen = state.screen === 'settings' ? 'today' : 'settings';
+                  renderPhone();
+                  renderJumpBar();
+                }
+              }, [createIcon('settings', 20)])
+            ])
+          );
+        }
+
+        scroll.replaceChildren();
+        if (state.screen === 'welcome') scroll.appendChild(renderWelcomeScreen());
+        else if (state.screen === 'today') scroll.appendChild(renderTodayScreen());
+        else if (state.screen === 'products') scroll.appendChild(renderProductsScreen());
+        else if (state.screen === 'records') scroll.appendChild(renderRecordsScreen());
+        else if (state.screen === 'closing') scroll.appendChild(renderClosingScreen());
+        else if (state.screen === 'reports') scroll.appendChild(renderReportsScreen());
+        else if (state.screen === 'settings') scroll.appendChild(renderSettingsScreen());
+
+        if (showNav) {
+          var tabs = [
+            { id: 'today', icon: 'home', label: t('today') },
+            { id: 'products', icon: 'box', label: t('products') },
+            { id: 'records', icon: 'receipt', label: t('records') }
+          ];
+          nav.replaceChildren.apply(nav, tabs.map(function (tb) {
+            return el('button', {
+              type: 'button',
+              className: 'phone-nav-btn' + (state.screen === tb.id ? ' active' : ''),
+              onClick: function () { state.screen = tb.id; renderPhone(); renderJumpBar(); }
+            }, [
+              createIcon(tb.icon, 21),
+              el('span', { text: tb.label })
+            ]);
+          }));
+        }
+
+        renderToast();
+        renderSheet();
+      }
+
+      function renderJumpBar() {
+        var bar = document.getElementById('jumpBar');
+        var screens = [
+          { id: 'welcome', label: 'Welcome' },
+          { id: 'today', label: 'Ngayon' },
+          { id: 'products', label: 'Paninda' },
+          { id: 'records', label: 'Talaan' },
+          { id: 'closing', label: 'Closing' },
+          { id: 'reports', label: 'Reports' },
+          { id: 'settings', label: 'Settings' }
+        ];
+        bar.replaceChildren.apply(bar, screens.map(function (s) {
+          return el('button', {
+            type: 'button',
+            className: 'jump-pill' + (state.screen === s.id ? ' active' : ''),
+            text: s.label,
+            onClick: function () {
+              if (s.id === 'closing' && !state.shop.closingDraft) initClosingDraft();
+              state.screen = s.id;
+              renderPhone();
+              renderJumpBar();
+            }
+          });
+        }));
+      }
+
+      /* =====================================================================
+         9. TAB 2: ICON & ILLUSTRATION KIT RENDERER
+         ===================================================================== */
+      function renderKitTab() {
+        var mount = document.getElementById('kitMount');
+        var illustrations = [
+          {
+            file: 'assets/hero-storefront.jpg',
+            title: 'Hero Neighborhood Storefront',
+            desc: 'Warm sunlit Filipino sari-sari store welcome artwork paired with the Crisp Paper & Ink Ledger.',
+            featured: true
+          },
+          { file: 'assets/pack-banana.jpg', title: 'Banana Chips Pack', desc: 'Golden crispy snack pouch for quick-sale cards.' },
+          { file: 'assets/pack-chicharon.jpg', title: 'Chicharon Pack', desc: 'Savory cracklings pack with distinct silhouette.' },
+          { file: 'assets/pack-polvoron.jpg', title: 'Polvoron Pack', desc: 'Sweet milk-toasted treat pouch for instant scan.' },
+          { file: 'assets/pack-box.jpg', title: 'Assorted Pack / Box', desc: 'Versatile 4th illustration for new owner products.' }
+        ];
+
+        var illusGrid = el('div', { className: 'illus-grid' }, illustrations.map(function (item) {
+          return el('article', { className: 'illus-card' + (item.featured ? ' featured' : '') }, [
+            el('div', { className: 'illus-media' }, [
+              el('img', { src: item.file, alt: item.title })
+            ]),
+            el('div', { className: 'illus-caption' }, [
+              el('span', { className: 'illus-file', text: item.file }),
+              el('h3', { style: { margin: '0', fontSize: item.featured ? '1.25rem' : '1rem', fontWeight: '800' }, text: item.title }),
+              el('p', { style: { margin: '0', fontSize: '0.84rem', color: 'var(--secondary)' }, text: item.desc })
+            ])
+          ]);
+        }));
+
+        var sizeButtons = [20, 24, 32].map(function (sz) {
+          return el('button', {
+            type: 'button',
+            className: 'jump-pill' + (state.iconPreviewSize === sz ? ' active' : ''),
+            text: sz + 'px',
+            onClick: function () { state.iconPreviewSize = sz; renderKitTab(); }
+          });
+        });
+
+        var iconGrid = el('div', { className: 'icon-grid' }, ICON_META.map(function (ic) {
+          return el('div', { className: 'icon-cell' }, [
+            el('div', { className: 'icon-glyph-box' }, [createIcon(ic.name, state.iconPreviewSize)]),
+            el('div', { className: 'icon-name', text: ic.name }),
+            el('div', { className: 'icon-role', text: ic.role })
+          ]);
+        }));
+
+        mount.replaceChildren(
+          el('div', { className: 'section-head' }, [
+            el('div', null, [
+              el('span', { className: 'eyebrow', text: '5 Studio-Rendered Illustrations' }),
+              el('h2', { className: 'section-title', text: 'Pack & Storefront Artwork' })
+            ]),
+            el('span', { className: 'mono', style: { fontSize: '0.8rem', color: 'var(--secondary)' }, text: 'docs/design/assets/*.jpg' })
+          ]),
+          illusGrid,
+          el('div', { className: 'section-head' }, [
+            el('div', null, [
+              el('span', { className: 'eyebrow', text: '24 Bespoke Duotone SVG Icons' }),
+              el('h2', { className: 'section-title', text: '1.75px Stroke + 14% Translucent Fill' })
+            ]),
+            el('div', { className: 'row-gap-8' }, sizeButtons.concat([
+              el('button', {
+                type: 'button',
+                className: 'shell-toggle',
+                onClick: function () { setTheme(state.theme === 'light' ? 'dark' : 'light'); }
+              }, [
+                createIcon(state.theme === 'light' ? 'moon' : 'sun', 16),
+                state.theme === 'light' ? 'Preview Dark' : 'Preview Light'
+              ])
+            ]))
+          ]),
+          iconGrid
+        );
+      }
+
+      /* =====================================================================
+         10. TAB 3: DESIGN SYSTEM RENDERER
+         ===================================================================== */
+      function renderSystemTab() {
+        var mount = document.getElementById('systemMount');
+        var swatches = [
+          { name: 'Paper', token: '--paper', hex: '#FAF8F5', role: 'Primary warm editorial canvas' },
+          { name: 'Surface', token: '--surface', hex: '#FFFFFF', role: 'Cards, sheets, crisp ledger paper' },
+          { name: 'Panel', token: '--panel', hex: '#F2EEE8', role: 'Subtle recesses, pack backdrops' },
+          { name: 'Charcoal Ink', token: '--ink', hex: '#171717', role: 'Primary typography & hero ledger card' },
+          { name: 'Vermilion', token: '--vermilion', hex: '#D9481E', role: 'Reserved for +1 quick sale & primary CTA' },
+          { name: 'Cobalt', token: '--cobalt', hex: '#1B4FD8', role: 'Active tabs, links, focus rings, trends' },
+          { name: 'Crimson', token: '--crimson', hex: '#C62828', role: 'Loss (Lugi), discrepancies, void alerts' },
+          { name: 'Dark Paper', token: 'dark --paper', hex: '#0F1012', role: 'True neutral charcoal dark canvas' },
+          { name: 'Dark Surface', token: 'dark --surface', hex: '#18191C', role: 'Elevated dark cards & sheets' }
+        ];
+
+        mount.replaceChildren(
+          el('section', { className: 'ds-section' }, [
+            el('div', { className: 'section-head' }, [
+              el('div', null, [
+                el('span', { className: 'eyebrow', text: 'Color Tokens' }),
+                el('h2', { className: 'section-title', text: 'Crisp Paper & Ink Ledger Palette' })
+              ])
+            ]),
+            el('div', { className: 'swatch-grid' }, swatches.map(function (s) {
+              return el('div', { className: 'swatch-card' }, [
+                el('div', { className: 'swatch-chip', style: { backgroundColor: s.hex } }),
+                el('div', { className: 'swatch-body' }, [
+                  el('strong', { style: { fontSize: '0.92rem' }, text: s.name }),
+                  el('span', { className: 'swatch-hex', text: s.hex + ' · ' + s.token }),
+                  el('span', { style: { fontSize: '0.78rem', color: 'var(--secondary)' }, text: s.role })
+                ])
+              ]);
+            }))
+          ]),
+
+          el('section', { className: 'ds-section ds-two-col' }, [
+            el('div', { className: 'card' }, [
+              el('span', { className: 'eyebrow', text: 'Typography Scale' }),
+              el('div', { className: 'type-row' }, [
+                el('span', { className: 'mono', style: { fontSize: '2.4rem', fontWeight: '700', letterSpacing: '-0.03em' }, text: '₱1,250' }),
+                el('span', { className: 'swatch-hex', text: 'Ledger Hero · JetBrains Mono · tabular-nums' })
+              ]),
+              el('div', { className: 'type-row' }, [
+                el('span', { style: { fontSize: '1.45rem', fontWeight: '800', letterSpacing: '-0.025em' }, text: 'Tindahan ni Liza' }),
+                el('span', { className: 'swatch-hex', text: 'Display · Hanken Grotesk 800' })
+              ]),
+              el('div', { className: 'type-row' }, [
+                el('span', { className: 'eyebrow', text: 'TINATAYANG KITA NGAYON' }),
+                el('span', { className: 'swatch-hex', text: 'Eyebrow · 0.72rem · +0.07em' })
+              ]),
+              el('div', { className: 'type-row' }, [
+                el('span', { style: { fontSize: '0.96rem' }, text: 'Ilang pack ang nabenta ko at magkano ang kinita ko ngayon?' }),
+                el('span', { className: 'swatch-hex', text: 'Body · 16px · 1.45lh' })
+              ])
+            ]),
+
+            el('div', { className: 'card stack-16' }, [
+              el('span', { className: 'eyebrow', text: 'Option B Ledger Formula' }),
+              el('div', { className: 'receipt-perforated' }, [
+                el('div', { className: 'eyebrow', style: { marginBottom: '8px' }, text: 'Tindahan ni Liza · Acceptance Baseline' }),
+                el('div', { className: 'receipt-row' }, [
+                  el('span', { text: 'Benta (54 packs)' }),
+                  el('strong', { className: 'mono', text: '₱1,250' })
+                ]),
+                el('div', { className: 'receipt-row' }, [
+                  el('span', { style: { color: 'var(--secondary)' }, text: '− Overall Puhunan' }),
+                  el('span', { className: 'mono', text: '−₱740' })
+                ]),
+                el('div', { className: 'receipt-row' }, [
+                  el('span', { style: { color: 'var(--secondary)' }, text: '− Iba pang gastos (Pamasahe)' }),
+                  el('span', { className: 'mono', text: '−₱60' })
+                ]),
+                el('hr', { className: 'receipt-divider' }),
+                el('div', { className: 'receipt-row total' }, [
+                  el('span', { text: 'Kita = Benta − Puhunan − Gastos' }),
+                  el('span', { className: 'mono', style: { color: 'var(--cobalt)' }, text: '₱450' })
+                ])
+              ])
+            ])
+          ]),
+
+          el('section', { className: 'ds-section card stack-16' }, [
+            el('span', { className: 'eyebrow', text: 'Interactive Component Specimens' }),
+            el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' } }, [
+              el('button', { type: 'button', className: 'btn btn-vermilion' }, [createIcon('plus', 16), '+1 Quick Sale']),
+              el('button', { type: 'button', className: 'btn btn-ink' }, [createIcon('check', 16), 'Bilangin ang natira']),
+              el('button', { type: 'button', className: 'btn btn-cobalt' }, [createIcon('chart', 16), 'Buksan ang Ulat']),
+              el('button', { type: 'button', className: 'btn btn-surface' }, [createIcon('wallet', 16), '+ Puhunan']),
+              el('button', { type: 'button', className: 'btn btn-vermilion', disabled: true, text: 'Disabled CTA' })
+            ]),
+            el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' } }, [
+              el('span', { className: 'entry-badge sale', text: 'Benta' }),
+              el('span', { className: 'entry-badge puhunan', text: 'Puhunan' }),
+              el('span', { className: 'entry-badge expense', text: 'Gastos / Lugi' }),
+              el('span', { className: 'stock-pill', text: '26 natira' }),
+              el('span', { className: 'stock-pill low', text: '4 natira' }),
+              el('span', { className: 'stock-pill empty', text: 'Ubos na' })
+            ])
+          ])
+        );
+      }
+
+      /* =====================================================================
+         11. GLOBAL SHELL CONTROLS & INIT
+         ===================================================================== */
+      function setTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        renderAll();
+      }
+
+      function renderShellHeader() {
+        var logoMount = document.getElementById('brandLogoMount');
+        logoMount.replaceChildren(createTallyMark(28));
+
+        var langBtn = document.getElementById('globalLangBtn');
+        langBtn.textContent = state.lang === 'fil' ? 'FIL · EN' : 'EN · FIL';
+
+        var themeBtn = document.getElementById('globalThemeBtn');
+        themeBtn.replaceChildren(
+          createIcon(state.theme === 'light' ? 'moon' : 'sun', 16),
+          state.theme === 'light' ? 'Dark' : 'Light'
+        );
+
+        var main = document.getElementById('showcaseMain');
+        main.className = 'showcase-main' + (state.showcaseTab !== 'prototype' ? ' padded-mobile' : '');
+
+        document.querySelectorAll('.showcase-tab').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-tab') === state.showcaseTab;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'tab-' + state.showcaseTab);
+        });
+      }
+
+      function renderAll() {
+        renderShellHeader();
+        renderJumpBar();
+        renderPhone();
+        renderKitTab();
+        renderSystemTab();
+      }
+
+      document.querySelectorAll('.showcase-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.showcaseTab = btn.getAttribute('data-tab');
+          renderShellHeader();
+        });
+      });
+
+      document.getElementById('globalThemeBtn').addEventListener('click', function () {
+        setTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      document.getElementById('globalLangBtn').addEventListener('click', function () {
+        state.lang = state.lang === 'fil' ? 'en' : 'fil';
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
