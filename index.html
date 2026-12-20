@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <!-- TODO(security): GitHub Pages does not support custom HTTP response headers (X-Frame-Options, Permissions-Policy). CSP is enforced via meta below; public/_headers remains configured for edge hosts like Cloudflare Pages. -->
+    <!-- HTTP security headers (X-Frame-Options, X-Content-Type-Options, Permissions-Policy, CSP) are enforced at the edge via vercel.json and public/_headers. -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
